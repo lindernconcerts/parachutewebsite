@@ -2,6 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
 import bandsData from '@/data/bands.json';
 
 const bandsById = new Map(bandsData.map(b => [b.id, b]));
@@ -124,63 +125,129 @@ const lineup2026 = lineup2026Raw.map(band => ({
   <section style="background: var(--color-primary);">
     <div class="container py-5">
       <div class="flex flex-wrap justify-center gap-6 md:gap-14 text-center">
-        {[
-          { icon: '🎸', label: 'Live Bands' },
-          { icon: '🍺', label: 'Kalte Drinks' },
-          { icon: '🤘', label: 'Non Profit' },
-          { icon: '📍', label: 'Lindern (Oldenburg)' },
-        ].map(({ icon, label }) => (
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">{icon}</span>
-            <span class="font-heading text-xl text-black tracking-widest uppercase">{label}</span>
-          </div>
-        ))}
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 shrink-0 text-black" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+          </svg>
+          <span class="font-heading text-xl text-black tracking-widest uppercase">Live Bands</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 shrink-0 text-black" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15M14.25 3.104c.251.023.501.05.75.082M19.8 15a2.25 2.25 0 01.217 3.027 48.21 48.21 0 01-3.257 3.267 2.25 2.25 0 01-3.048-.001 48.214 48.214 0 01-3.257-3.266A2.25 2.25 0 0110.7 15h9.1z"/>
+          </svg>
+          <span class="font-heading text-xl text-black tracking-widest uppercase">Kalte Drinks</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 shrink-0 text-black" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+          <span class="font-heading text-xl text-black tracking-widest uppercase">Non Profit</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <svg class="w-6 h-6 shrink-0 text-black" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+          </svg>
+          <span class="font-heading text-xl text-black tracking-widest uppercase">Lindern (Oldenburg)</span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Intro Text -->
-  <section class="section">
-    <div class="container max-w-4xl text-center">
-      <p class="eyebrow mb-6">Was wir sind</p>
-      <h2 class="font-heading text-5xl md:text-7xl text-white mb-8 leading-none">
-        DIY statt Konzern.<br />
-        <span style="color: var(--color-primary);">Leidenschaft</span> statt Profit.
-      </h2>
-      <div class="space-y-5 text-left md:text-center">
-        <p class="text-base md:text-lg leading-relaxed" style="color: var(--color-text-muted);">
-          Kein Kommerz, kein Schnickschnack – das Parachute Festival Lindern ist ehrlicher Rock,
-          handgemacht in Lindern (Oldenburg). Ehrenamtlich organisiert, von der Community getragen
-          und mit jeder Menge Herzblut auf die Beine gestellt, steht unser Festival für genau das,
-          was in der Szene manchmal fehlt: <span class="text-white font-semibold">Authentizität.</span>
-        </p>
-        <p class="text-base md:text-lg leading-relaxed" style="color: var(--color-text-muted);">
-          Hier zählt nicht, wie groß dein Name auf dem Plakat ist, sondern wie sehr du die Bühne
-          zum Beben bringst. Mit regionalen und nationalen Rockbands, kurzen Wegen, kalten Drinks
-          und einer familiären Crowd feiern wir jedes Jahr ein Festival, das bewusst anders ist.
-        </p>
-        <p class="text-lg md:text-xl font-semibold text-white">
-          Am 24. April 2027 ist es wieder so weit.
-        </p>
-        <p class="text-base" style="color: var(--color-primary);">
-          #NonProfit 🤘
-        </p>
+  <section class="section intro-section">
+    <div class="container max-w-5xl">
+      <!-- Dekoratives Wasserzeichen -->
+      <div class="intro-watermark" aria-hidden="true">SEIT 2000</div>
+
+      <div class="intro-grid" data-reveal>
+        <!-- Heading links -->
+        <div class="intro-heading-col">
+          <p class="eyebrow mb-4">Was wir sind</p>
+          <h2 class="font-heading text-5xl md:text-7xl lg:text-8xl text-white leading-none">
+            DIY statt<br />Konzern.<br />
+            <span style="color: var(--color-primary);">Leidenschaft</span><br />statt Profit.
+          </h2>
+        </div>
+
+        <!-- Text rechts -->
+        <div class="intro-text-col space-y-5">
+          <p class="text-base md:text-lg leading-relaxed" style="color: var(--color-text-muted);">
+            Kein Kommerz, kein Schnickschnack – das Parachute Festival Lindern ist ehrlicher Rock,
+            handgemacht in Lindern (Oldenburg). Ehrenamtlich organisiert, von der Community getragen
+            und mit jeder Menge Herzblut auf die Beine gestellt, steht unser Festival für genau das,
+            was in der Szene manchmal fehlt: <span class="text-white font-semibold">Authentizität.</span>
+          </p>
+          <p class="text-base md:text-lg leading-relaxed" style="color: var(--color-text-muted);">
+            Hier zählt nicht, wie groß dein Name auf dem Plakat ist, sondern wie sehr du die Bühne
+            zum Beben bringst. Mit regionalen und nationalen Rockbands, kurzen Wegen, kalten Drinks
+            und einer familiären Crowd feiern wir jedes Jahr ein Festival, das bewusst anders ist.
+          </p>
+          <p class="text-lg md:text-xl font-semibold text-white">
+            Am 24. April 2027 ist es wieder so weit.
+          </p>
+          <p class="text-sm font-bold tracking-widest uppercase" style="color: var(--color-eyebrow);">
+            Non-Profit seit 2000
+          </p>
+        </div>
       </div>
     </div>
   </section>
+
+  <style>
+    .intro-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .intro-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-heading);
+      font-size: clamp(4rem, 18vw, 14rem);
+      color: var(--color-primary);
+      opacity: 0.04;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.05em;
+    }
+    .intro-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .intro-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+    }
+    .intro-heading-col {
+      /* intentionally left-aligned on all sizes */
+    }
+    .intro-text-col {
+      padding-top: 0.5rem;
+    }
+  </style>
 
   <!-- Lineup 2026 -->
   <section class="section" style="background: var(--color-bg-section);">
     <div class="container">
       <SectionHeading
-        eyebrow="Lineup 2026"
-        title="Die Bands"
+        title="Lineup 2026"
         subtitle="Diese Künstler brachten am 25. April 2026 den Schützenplatz Lindern zum Beben."
+        variant="raw"
       />
 
       <!-- Headliner -->
       {lineup2026.filter(b => b.highlight).map(band => (
         <div
+          data-reveal
           class="mb-10 rounded-sm overflow-hidden"
           style="border: 2px solid var(--color-primary); box-shadow: 0 0 40px var(--color-glow);"
         >
@@ -195,11 +262,8 @@ const lineup2026 = lineup2026Raw.map(band => ({
                 alt={band.name}
                 loading="lazy"
                 class="w-full h-full object-cover absolute inset-0"
-                onerror="this.style.display='none'"
+                onerror="this.parentElement.style.background='var(--gradient-card)'; this.style.display='none'"
               />
-              <span class="font-heading text-8xl md:text-9xl relative z-10 opacity-10 text-primary select-none">
-                {band.name[0]}
-              </span>
             </div>
 
             <!-- Content -->
@@ -215,35 +279,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
               <p class="text-base leading-relaxed mb-6" style="color: var(--color-text-muted);">
                 {band.description}
               </p>
-              {Object.values(band.links).some(Boolean) && (
-                <div class="flex gap-4 mb-6">
-                  {band.links.spotify && (
-                    <a href={band.links.spotify} target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                    </a>
-                  )}
-                  {band.links.instagram && (
-                    <a href={band.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                  )}
-                  {band.links.facebook && (
-                    <a href={band.links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                  )}
-                  {band.links.youtube && (
-                    <a href={band.links.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    </a>
-                  )}
-                  {band.links.website && (
-                    <a href={band.links.website} target="_blank" rel="noopener noreferrer" aria-label="Website" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                  )}
-                </div>
-              )}
+              <SocialLinks links={band.links} class="mb-6" />
               <p class="text-sm font-semibold" style="color: var(--color-primary);">
                 Es wird laut. Es wird wild. Und es wird garantiert ein geiler Abend. 🤘
               </p>
@@ -254,8 +290,8 @@ const lineup2026 = lineup2026Raw.map(band => ({
 
       <!-- Support Acts -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {lineup2026.filter(b => !b.highlight).map(band => (
-          <div class="card flex flex-col">
+        {lineup2026.filter(b => !b.highlight).map((band, i) => (
+          <div class="card flex flex-col" data-reveal data-reveal-delay={String(i * 0.1)}>
             <!-- Image placeholder -->
             <div
               class="relative aspect-video flex items-center justify-center overflow-hidden"
@@ -284,35 +320,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
               <p class="text-sm leading-relaxed flex-1" style="color: var(--color-text-muted);">
                 {band.description}
               </p>
-              {Object.values(band.links).some(Boolean) && (
-                <div class="flex gap-3 mt-4 pt-4" style="border-top: 1px solid var(--color-border);">
-                  {band.links.spotify && (
-                    <a href={band.links.spotify} target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                    </a>
-                  )}
-                  {band.links.instagram && (
-                    <a href={band.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </a>
-                  )}
-                  {band.links.facebook && (
-                    <a href={band.links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                  )}
-                  {band.links.youtube && (
-                    <a href={band.links.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    </a>
-                  )}
-                  {band.links.website && (
-                    <a href={band.links.website} target="_blank" rel="noopener noreferrer" aria-label="Website" class="transition-colors hover:text-primary" style="color: var(--color-text-muted);">
-                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                  )}
-                </div>
-              )}
+              <SocialLinks links={band.links} class="mt-4 pt-4" style="border-top: 1px solid var(--color-border);" />
             </div>
           </div>
         ))}
@@ -327,16 +335,43 @@ const lineup2026 = lineup2026Raw.map(band => ({
   </section>
 
   <!-- Tickets CTA -->
-  <section class="section">
-    <div class="container text-center">
-      <SectionHeading
-        eyebrow="Dabei sein"
-        title="Tickets"
-        subtitle="Sei dabei bevor es ausverkauft ist — das Parachute Festival macht sich schnell rar."
-      />
-      <a href="/tickets" class="btn-primary text-xl px-12 py-5">
+  <section class="cta-tickets-section">
+    <!-- Noise overlay -->
+    <div
+      class="absolute inset-0 opacity-[0.05] pointer-events-none"
+      style="background-image: url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\"); background-repeat: repeat;"
+      aria-hidden="true"
+    ></div>
+    <div class="container relative z-10 text-center py-20 md:py-28">
+      <p class="font-heading text-lg tracking-widest uppercase text-black/60 mb-3">
+        Lindern · 24. April 2027
+      </p>
+      <h2 class="font-heading text-6xl md:text-8xl lg:text-9xl text-black leading-none mb-6">
+        Dabei sein.
+      </h2>
+      <p class="text-base md:text-lg text-black/70 max-w-md mx-auto mb-10">
+        Sei dabei bevor es ausverkauft ist. Das Parachute Festival macht sich schnell rar.
+      </p>
+      <a
+        href="/tickets"
+        class="inline-flex items-center gap-3 font-heading text-xl tracking-widest uppercase px-12 py-5 rounded-sm transition-all duration-200"
+        style="background: var(--color-black); color: var(--color-white); box-shadow: 0 4px 24px rgba(0,0,0,0.3);"
+        onmouseover="this.style.boxShadow='0 6px 32px rgba(0,0,0,0.5)'; this.style.transform='translateY(-2px)';"
+        onmouseout="this.style.boxShadow='0 4px 24px rgba(0,0,0,0.3)'; this.style.transform='';"
+      >
         Jetzt Tickets sichern
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
       </a>
     </div>
   </section>
+
+  <style>
+    .cta-tickets-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--color-primary);
+    }
+  </style>
 </PageLayout>

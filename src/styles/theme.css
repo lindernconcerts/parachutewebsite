@@ -21,6 +21,7 @@
   --color-border:      #3a343a;
   --color-glow:        rgba(197, 19, 141, 0.35);
   --color-glow-2:      rgba(111, 194, 157, 0.25);
+  --color-eyebrow:     #e854bc;
 
   /* --- Gradient --- */
   --gradient-hero: linear-gradient(

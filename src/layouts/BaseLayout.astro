@@ -92,4 +92,8 @@ const organizationSchema = {
   <body>
     <slot />
   </body>
+  <script>
+    import { initScrollAnimations } from '@/scripts/scroll-animations';
+    document.addEventListener('DOMContentLoaded', () => initScrollAnimations());
+  </script>
 </html>

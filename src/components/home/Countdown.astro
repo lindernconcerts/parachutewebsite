@@ -84,6 +84,19 @@ const initLocation = isShowingFuture ? futureLocation : location;
   const futureLocation     = wrapper.dataset.futureLocation!;
 
   const pad = (n: number) => String(n).padStart(2, '0');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function flipUpdate(el: HTMLElement, value: string) {
+    if (el.textContent === value) return;
+    if (reducedMotion) {
+      el.textContent = value;
+      return;
+    }
+    el.classList.remove('digit-flip');
+    void el.offsetWidth; // reflow to restart animation
+    el.textContent = value;
+    el.classList.add('digit-flip');
+  }
 
   function renderCountdown(target: Date) {
     const diff = target.getTime() - Date.now();
@@ -94,10 +107,10 @@ const initLocation = isShowingFuture ? futureLocation : location;
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-    elDays.textContent  = String(days);
-    elHours.textContent = pad(hours);
-    elMins.textContent  = pad(minutes);
-    elSecs.textContent  = pad(seconds);
+    flipUpdate(elDays,  String(days));
+    flipUpdate(elHours, pad(hours));
+    flipUpdate(elMins,  pad(minutes));
+    flipUpdate(elSecs,  pad(seconds));
     return true;
   }
 

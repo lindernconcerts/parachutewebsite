@@ -3,6 +3,8 @@
 Offizielle Website des Parachute Festivals Lindern.
 Gebaut mit [Astro](https://astro.build) · Gehostet auf [Cloudflare Pages](https://pages.cloudflare.com) · Quellcode auf GitHub.
 
+**Stack:** Astro 5 · Tailwind CSS 3 · Motion (Scroll-Animationen) · Fuse.js (Band-Suche)
+
 ---
 
 ## Lokale Entwicklung
@@ -68,9 +70,12 @@ Zusätzlich die Anreise-Seite prüfen: `src/pages/anreise.astro` – dort sind P
 ```css
 --color-primary:   #c5138d;   /* Akzentfarbe (Buttons, Badges, Glow) */
 --color-secondary: #6fc29d;   /* Sekundärfarbe (Announcement-Bar, Filter) */
+--color-eyebrow:   #e854bc;   /* Eyebrow-Text – aufgehellte Primary für WCAG AA-Kontrast */
 --color-dark:      #2c282a;   /* Dunkler Hintergrund (Header, Sections) */
 --color-black:     #000000;   /* Seitenhintergrund */
 ```
+
+Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss auf `--color-black` mindestens 4.5:1 Kontrast erreichen (WCAG AA).
 
 **Logo:** `public/images/Logo.png` – gleicher Dateiname, einfach ersetzen. Wird in Header, Hero und Footer verwendet.
 
@@ -302,7 +307,7 @@ src/
 │   ├── home/            Hero, Countdown (mit SSR-Fallback)
 │   ├── layout/          Header (animiertes Mobile-Menü), Footer
 │   ├── bands/           BandCard
-│   └── ui/              SectionHeading, BackToTop, Accordion
+│   └── ui/              SectionHeading, SocialLinks, BackToTop, Accordion
 ├── data/                Inhalte (JSON) – hier werden die meisten Änderungen gemacht
 │   ├── site.json        Festivaldatum, Ort, Social Links, Maps
 │   ├── bands.json       Band Library
@@ -313,6 +318,8 @@ src/
 ├── styles/
 │   ├── theme.css        ⭐ CI-Datei – Farben, Fonts (@font-face), Gradienten
 │   └── global.css       Basis-Styles, Button-Klassen, Animationen
+├── scripts/
+│   └── scroll-animations.ts  Scroll-Entrances via IntersectionObserver + Motion
 ├── layouts/
 │   ├── BaseLayout.astro HTML-Shell, Preload-Links, Meta-Tags, JSON-LD
 │   └── PageLayout.astro Wrapper mit Header, Footer und Back-to-Top
