@@ -26,3 +26,6 @@ npm-debug.log*
 
 # Claude Code (local only)
 .claude/settings.local.json
+
+# graphify erzeugt den Graphen lokal neu, er gehört nicht ins Repo.
+graphify-out/

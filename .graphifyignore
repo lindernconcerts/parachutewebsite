@@ -1,0 +1,14 @@
+# Umfang für graphify: Code und Projekt-Doku.
+# Bilder, Fonts und Inhaltsdaten (Bands, Historie, Galerie) bleiben draußen,
+# sonst landen Hunderte Bilder und lange JSON-Listen im Korpus.
+src/data/
+public/
+dist/
+.astro/
+.agents/
+.claude/
+graphify-out/
+package-lock.json
+skills-lock.json
+Logo.png
+Logo.ico
