@@ -8,6 +8,7 @@
   /* --- Brand Colors 2025 --- */
   --color-primary:     #c5138d;
   --color-secondary:   #6fc29d;
+  --color-primary-text: #f07acc; /* Pinke SCHRIFT auf Dunkel. --color-primary ist nur für Flächen mit weißer Schrift */
   --color-dark:        #2c282a;
   --color-black:       #000000;
   --color-white:       #ffffff;
@@ -22,7 +23,7 @@
   --color-field-border: #8a828a; /* Ränder von Eingabefeldern: 3:1 auf Dunkel */
   --color-glow:        rgba(197, 19, 141, 0.35);
   --color-glow-2:      rgba(111, 194, 157, 0.25);
-  --color-eyebrow:     #e854bc;
+  --color-eyebrow:     var(--color-primary-text);
 
   /* --- Gradient --- */
   --gradient-hero: linear-gradient(

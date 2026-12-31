@@ -5,13 +5,6 @@ import faqData from '@/data/faq.json';
 
 const categories = [...new Set(faqData.map(f => f.category))];
 
-const categoryIcons: Record<string, string> = {
-  'Das Festival':            '🎸',
-  'Organisation':            '🤘',
-  'Vor Ort':                 '📍',
-  'Jugendschutz & Awareness': '💛',
-};
-
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -25,7 +18,7 @@ const faqJsonLd = {
 
 <PageLayout
   title="FAQ"
-  description="Haeufig gestellte Fragen zum Parachute Festival Lindern – alles was du wissen musst."
+  description="Häufig gestellte Fragen zum Parachute Festival Lindern – alles was du wissen musst."
   jsonLd={faqJsonLd}
 >
   <!-- Page Header -->
@@ -35,7 +28,7 @@ const faqJsonLd = {
   >
     <div class="container">
       <p class="eyebrow mb-4">Du fragst, wir antworten</p>
-      <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">FAQ</h1>
+      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">FAQ</h1>
     </div>
   </section>
 
@@ -45,10 +38,7 @@ const faqJsonLd = {
       {categories.map(category => (
         <div class="mb-14">
           <!-- Category heading -->
-          <div class="flex items-center gap-3 mb-6 pb-3" style="border-bottom: 2px solid var(--color-primary);">
-            <span class="text-2xl" aria-hidden="true">{categoryIcons[category] ?? '📌'}</span>
-            <h2 class="font-heading text-4xl text-white">{category}</h2>
-          </div>
+          <h2 class="font-heading text-4xl text-white mb-4">{category}</h2>
 
           <!-- Accordions -->
           <div>
@@ -61,7 +51,7 @@ const faqJsonLd = {
                   style="border-color: var(--color-border);"
                 >
                   <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none">
-                    <span class="font-body font-semibold text-base text-white group-open:text-primary transition-colors">
+                    <span class="font-body font-semibold text-base text-white group-open:text-primary-text transition-colors">
                       {faq.question}
                     </span>
                     <span
@@ -74,7 +64,7 @@ const faqJsonLd = {
                     </span>
                   </summary>
                   <div
-                    class="pb-5 text-sm leading-relaxed"
+                    class="pb-5 text-base leading-relaxed"
                     style="color: var(--color-text-muted);"
                     set:html={faq.answer}
                   />

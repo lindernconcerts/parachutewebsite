@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         primary:   'var(--color-primary)',
+        'primary-text': 'var(--color-primary-text)',
         secondary: 'var(--color-secondary)',
         dark:      'var(--color-dark)',
         'brand-black': 'var(--color-black)',

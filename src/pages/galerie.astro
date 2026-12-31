@@ -17,7 +17,7 @@ const sorted = [...galleryData].sort((a, b) => b.year - a.year);
   >
     <div class="container">
       <p class="eyebrow mb-4">Unvergessliche Momente</p>
-      <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">Galerie</h1>
+      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Galerie</h1>
     </div>
   </section>
 
@@ -57,11 +57,11 @@ const sorted = [...galleryData].sort((a, b) => b.year - a.year);
                 style="background: var(--color-bg-card);"
               >
                 <div>
-                  <span class="font-heading text-6xl text-primary leading-none block mb-2">
+                  <span class="font-heading text-6xl text-primary-text leading-none block mb-2">
                     {gallery.year}
                   </span>
                   <h3 class="font-heading text-2xl text-white mb-3">{gallery.title}</h3>
-                  <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">
+                  <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">
                     {gallery.description}
                   </p>
                 </div>

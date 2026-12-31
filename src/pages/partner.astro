@@ -1,8 +1,8 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import PartnerTile from '@/components/partner/PartnerTile.astro';
 import partnersData from '@/data/partners.json';
-import siteData from '@/data/site.json';
 
 const kooperationen = partnersData.filter(p => p.tier === 'kooperation');
 const partner       = partnersData.filter(p => p.tier === 'partner');
@@ -19,22 +19,22 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
   >
     <div class="container">
       <p class="eyebrow mb-4">Danke!</p>
-      <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">Unsere Partner</h1>
+      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Unsere Partner</h1>
     </div>
   </section>
 
   <!-- Intro -->
   <section class="section">
     <div class="container max-w-4xl">
-      <div class="space-y-5 text-base leading-relaxed" style="color: var(--color-text-muted);">
+      <div class="space-y-5 text-base leading-relaxed max-w-[70ch]" style="color: var(--color-text-muted);">
         <h2 class="font-heading text-4xl text-white">Ohne Partner kein Festival!</h2>
         <p>
           Ein Festival wie das Parachute Festival Lindern entsteht nicht einfach so. Hinter jeder
-          Bühne, jedem Kabel, jedem Bier und jedem Ton Licht steckt nicht nur unser ehrenamtliches
+          Bühne, jedem Kabel, jedem Bier und jedem Ton und Licht steckt nicht nur unser ehrenamtliches
           Team – sondern auch starke Partner, die uns unterstützen und an uns glauben.
         </p>
         <p>
-          Ohne regionale Unternehmen, Vereine, Sponsoren und Unterstützer waere ein ehrenamtliches
+          Ohne regionale Unternehmen, Vereine, Sponsoren und Unterstützer wäre ein ehrenamtliches
           Festival in dieser Form schlicht nicht möglich. Ob Technik, Infrastruktur, Materialien,
           Know-how oder finanzielle Hilfe: Unsere Partner sind ein fester Teil des Parachute und
           tragen entscheidend dazu bei, dass wir jedes Jahr wieder ein ehrliches, handgemachtes
@@ -54,35 +54,12 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
   <section class="section" style="background: var(--color-bg-section);">
     <div class="container">
       <SectionHeading
-        eyebrow="Kooperationen"
-        title="Kooperationspartner"
+        title="Kooperationen"
         subtitle="Diese Partner unterstützen uns mit Produkten, Dienstleistungen und Know-how."
       />
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        {kooperationen.map(p => {
-          const Tag = p.url ? 'a' : 'div';
-          const linkProps = p.url ? { href: p.url, target: '_blank', rel: 'noopener noreferrer' } : {};
-          return (
-            <Tag
-              {...linkProps}
-              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center`}
-              style="min-height: 100px; text-decoration: none;"
-            >
-              {p.logo && (
-                <img
-                  src={p.logo}
-                  alt={p.name}
-                  loading="lazy"
-                  class="h-12 w-auto object-contain"
-                />
-              )}
-              <span class="font-body font-semibold text-sm text-white leading-tight">
-                {p.name}
-              </span>
-            </Tag>
-          );
-        })}
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8 max-w-5xl mx-auto">
+        {kooperationen.map(p => <PartnerTile partner={p} />)}
       </div>
     </div>
   </section>
@@ -96,30 +73,8 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
         subtitle="Regionale Unternehmen und Privatpersonen, die das Parachute Festival möglich machen."
       />
 
-      <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {partner.map(p => {
-          const Tag = p.url ? 'a' : 'div';
-          const linkProps = p.url ? { href: p.url, target: '_blank', rel: 'noopener noreferrer' } : {};
-          return (
-            <Tag
-              {...linkProps}
-              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center`}
-              style="min-height: 100px; text-decoration: none;"
-            >
-              {p.logo && (
-                <img
-                  src={p.logo}
-                  alt={p.name}
-                  loading="lazy"
-                  class="h-12 w-auto object-contain"
-                />
-              )}
-              <span class="font-body font-semibold text-sm text-white leading-tight">
-                {p.name}
-              </span>
-            </Tag>
-          );
-        })}
+      <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8">
+        {partner.map(p => <PartnerTile partner={p} />)}
       </div>
     </div>
   </section>
@@ -129,7 +84,7 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
     <div class="container max-w-3xl">
       <div
         class="p-8 md:p-12 rounded-sm text-center"
-        style="border: 2px solid var(--color-primary); box-shadow: 0 0 30px var(--color-glow);"
+        style="border: 2px solid var(--color-primary);"
       >
         <h2 class="font-heading text-4xl md:text-5xl text-white mb-4">Du willst uns unterstützen?</h2>
         <p class="text-base leading-relaxed mb-3" style="color: var(--color-text-muted);">

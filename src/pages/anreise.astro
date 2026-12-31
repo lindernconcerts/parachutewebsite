@@ -56,7 +56,7 @@ const taxiCompanies = [
   >
     <div class="container">
       <p class="eyebrow mb-4">So findet ihr uns</p>
-      <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">Anreise</h1>
+      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Anreise</h1>
       <p class="mt-4 text-lg font-semibold text-white">{maps.address}</p>
       <p class="mt-1" style="color: var(--color-text-muted);">
         Das Parachute Festival {nextEdition.year} findet auf dem Schützenplatz
@@ -99,15 +99,14 @@ const taxiCompanies = [
     <div class="container">
       <SectionHeading
         eyebrow="Wie ihr anreist"
-        title="Anreisemöglichkeiten"
+        title="Hinkommen"
       />
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
         <!-- Auto -->
         <div class="card p-8">
-          <div class="text-4xl mb-4">🚗</div>
           <h3 class="font-heading text-3xl text-white mb-3">Mit dem Auto</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">
+          <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">
             Parkplätze sind direkt am Veranstaltungsort begrenzt vorhanden. In Lindern gibt es
             weitere öffentliche Parkplätze in der Gemeinde — zum Beispiel am Parkplatz Vreeser Straße
             (ca. 1 km / 15 Minuten Fußweg).
@@ -116,9 +115,8 @@ const taxiCompanies = [
 
         <!-- Zug + Taxi -->
         <div class="card p-8">
-          <div class="text-4xl mb-4">🚆</div>
           <h3 class="font-heading text-3xl text-white mb-3">Mit dem Zug</h3>
-          <p class="text-sm leading-relaxed mb-3" style="color: var(--color-text-muted);">
+          <p class="text-base leading-relaxed mb-3" style="color: var(--color-text-muted);">
             Klingt komisch – aber nicht unmöglich! Am besten die Bahnhöfe in
             <strong class="text-white">Cloppenburg</strong>,
             <strong class="text-white">Quakenbrück</strong> oder
@@ -136,7 +134,7 @@ const taxiCompanies = [
       <SectionHeading
         eyebrow="Vom Bahnhof zum Festival"
         title="Taxiunternehmen"
-        subtitle="Nach der letzten Zugverbindung gebt ihr einfach eines der lokalen Taxiunternehmen an."
+        subtitle="Fährt kein Zug mehr? Dann ruft eines dieser Taxis, am besten vorher reservieren."
       />
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -149,10 +147,9 @@ const taxiCompanies = [
                   <p class="text-sm text-white font-semibold leading-tight">{name}</p>
                   <a
                     href={`tel:${phone.replace(/[\s/]/g, '')}`}
-                    class="inline-flex items-center gap-1.5 text-sm mt-1 px-3 py-1.5 rounded-sm transition-colors hover:text-primary hover:bg-primary/10"
-                    style="color: var(--color-text-muted);"
+                    class="inline-flex items-center min-h-[44px] underline underline-offset-4 hover:text-primary-text"
                   >
-                    📞 {phone}
+                    {phone}
                   </a>
                 </div>
               ))}

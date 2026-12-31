@@ -1,0 +1,72 @@
+---
+interface Props {
+  partner: { name: string; logo?: string; url?: string };
+}
+
+const { partner } = Astro.props;
+const { name, url } = partner;
+const logo = partner.logo && !partner.logo.endsWith('/placeholder.jpg') ? partner.logo : null;
+const Tag = url ? 'a' : 'div';
+const linkProps = url ? { href: url, target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<Tag {...linkProps} class="partner">
+  {logo ? (
+    <>
+      <span class="tile">
+        <img src={logo} alt="" loading="lazy" />
+      </span>
+      <span class="name">{name}</span>
+    </>
+  ) : (
+    <span class="tile tile-type font-heading">{name}</span>
+  )}
+</Tag>
+
+<style>
+  .partner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+  .tile {
+    display: grid;
+    place-items: center;
+    height: 7rem;
+    padding: 0.875rem;
+    border-radius: 2px;
+    background: var(--color-white);
+  }
+  .tile img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .tile-type {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    font-size: 1.5rem;
+    line-height: 1.05;
+    text-align: center;
+  }
+  .name,
+  .tile-type {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  a.partner .name {
+    text-decoration: underline;
+    text-decoration-color: var(--color-field-border);
+    text-underline-offset: 3px;
+  }
+  a.partner:hover .name {
+    text-decoration-color: currentColor;
+  }
+</style>

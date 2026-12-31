@@ -42,7 +42,7 @@ const { band } = Astro.props;
     />
     {band.headliner && (
       <span
-        class="absolute top-3 left-3 badge-primary text-xs"
+        class="absolute top-3 left-3 badge-primary text-sm"
       >
         Headliner
       </span>
@@ -55,12 +55,12 @@ const { band } = Astro.props;
     <h2 class="font-heading text-2xl text-white leading-tight mb-2">{band.name}</h2>
     <div class="flex flex-wrap gap-1 mb-3">
       {band.genre.map(g => (
-        <span class="badge-secondary text-xs">{g}</span>
+        <span class="badge-secondary text-sm">{g}</span>
       ))}
     </div>
 
     <!-- Bio -->
-    <p class="text-sm leading-relaxed mb-4 flex-1" style="color: var(--color-text-muted);">
+    <p class="text-base leading-relaxed mb-4 flex-1" style="color: var(--color-text-muted);">
       {band.bio}
     </p>
 
@@ -74,14 +74,14 @@ const { band } = Astro.props;
     <!-- Discography (first 2 albums) -->
     {band.discography && band.discography.length > 0 && (
       <div class="mb-4">
-        <p class="text-xs uppercase tracking-widest mb-2" style="color: var(--color-text-muted);">
+        <p class="text-sm uppercase tracking-widest mb-2" style="color: var(--color-text-muted);">
           Diskographie
         </p>
         <ul class="space-y-1">
           {band.discography.slice(0, 2).map(album => (
-            <li class="text-xs flex justify-between">
+            <li class="text-sm flex justify-between">
               {album.spotifyUrl
-                ? <a href={album.spotifyUrl} target="_blank" rel="noopener noreferrer" class="text-white hover:text-primary transition-colors">{album.title}</a>
+                ? <a href={album.spotifyUrl} target="_blank" rel="noopener noreferrer" class="text-white hover:text-primary-text transition-colors">{album.title}</a>
                 : <span class="text-white">{album.title}</span>
               }
               <span style="color: var(--color-text-muted);">{album.year}</span>

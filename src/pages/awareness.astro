@@ -14,7 +14,7 @@ import { nextEdition } from '@/lib/edition';
   >
     <div class="container">
       <p class="eyebrow mb-4">Sicher. Respektvoll. Gemeinsam.</p>
-      <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">Awareness</h1>
+      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Awareness</h1>
     </div>
   </section>
 
@@ -43,10 +43,10 @@ import { nextEdition } from '@/lib/edition';
         ].map(({ title, text }) => (
           <div
             class="p-5 rounded-sm"
-            style="background: var(--color-bg-card); border-left: 3px solid var(--color-primary);"
+            style="background: var(--color-bg-card); border: 1px solid var(--color-border);"
           >
             <p class="font-heading text-xl text-white mb-1">{title}</p>
-            <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
+            <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
           </div>
         ))}
       </div>
@@ -59,7 +59,7 @@ import { nextEdition } from '@/lib/edition';
           class="p-6 rounded-sm my-6"
           style="background: var(--color-bg-card); border: 2px dashed var(--color-primary);"
         >
-          <p class="font-heading text-2xl text-primary mb-2">Platzhalter</p>
+          <p class="font-heading text-2xl text-primary-text mb-2">Kommt kurz vor dem Festival</p>
           <p style="color: var(--color-text-muted);">
             Unser Awareness-Wort wird kurz vor dem Festival bekannt gegeben. Mit diesem Wort
             signalisierst du dem Team diskret, dass du Unterstützung benötigst – ohne dich
@@ -100,10 +100,10 @@ import { nextEdition } from '@/lib/edition';
         ].map(({ title, text, highlight }) => (
           <div
             class="p-5 rounded-sm"
-            style={`background: var(--color-bg-card); border: 1px solid ${highlight ? 'var(--color-primary)' : 'var(--color-border)'};${highlight ? ' box-shadow: 0 0 15px var(--color-glow);' : ''}`}
+            style={`background: var(--color-bg-card); border: 1px solid ${highlight ? 'var(--color-primary)' : 'var(--color-border)'};${highlight ? '' : ''}`}
           >
-            <p class="font-heading text-xl mb-2" style={`color: ${highlight ? 'var(--color-primary)' : 'white'};`}>{title}</p>
-            <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
+            <p class="font-heading text-xl mb-2" style={`color: ${highlight ? 'var(--color-primary-text)' : 'white'};`}>{title}</p>
+            <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
           </div>
         ))}
       </div>
@@ -174,7 +174,7 @@ import { nextEdition } from '@/lib/edition';
             </div>
             <div>
               <p class="font-heading text-xl text-white mb-1">{title}</p>
-              <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
+              <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">{text}</p>
             </div>
           </div>
         ))}

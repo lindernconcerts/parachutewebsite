@@ -15,7 +15,7 @@ const { question, id } = Astro.props;
   <summary
     class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none"
   >
-    <span class="font-body font-semibold text-base text-white group-open:text-primary transition-colors">
+    <span class="font-body font-semibold text-base text-white group-open:text-primary-text transition-colors">
       {question}
     </span>
     <span
@@ -28,7 +28,7 @@ const { question, id } = Astro.props;
     </span>
   </summary>
   <div
-    class="pb-5 text-sm leading-relaxed"
+    class="pb-5 text-base leading-relaxed"
     style="color: var(--color-text-muted);"
   >
     <slot />

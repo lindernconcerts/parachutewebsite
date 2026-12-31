@@ -74,3 +74,16 @@ test('Bedienung: Menü, Formular, Galerie und Bandfilter', () => {
   assert.match(library, /<label[^>]*for="year-select"/);
   assert.ok(text(library).includes('2020 (abgesagt)'));
 });
+
+test('echte Umlaute in allen sichtbaren Texten', () => {
+  assertNowhere([
+    'laeuft', 'heisst', 'Atmosphaere', 'schuetzt', 'fliess', ' gross ', 'Hoer', 'hoeren', 'Kanael', 'uenstig', 'Getraenke',
+    'atuerlich', 'auptsaechlich', 'fuehren', 'zugaenglich', 'Jaehrige', 'rundsaetzlich', 'Sanitaere', 'fuehl', 'erklaeren',
+    'Gaensehaut', 'waere', 'Haeufig', 'Hoehn', 'Gefuehl', 'gefuehl', 'schliess', 'Spass', 'schweiss', 'reissend', 'Klaenge', 'Einfluess',
+  ], p => text(p.html) + (p.html.match(/<meta name="description"[^>]*>/)?.[0] ?? ''));
+});
+
+test('Partner ohne Logo erscheinen als Schriftzug', () => {
+  assert.ok(!page('/partner/').includes('placeholder'));
+  assert.ok(text(page('/partner/')).includes('Fahrschule Timm Niehoff'));
+});

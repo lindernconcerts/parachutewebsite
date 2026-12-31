@@ -124,7 +124,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
           <p class="eyebrow mb-4">Was wir sind</p>
           <h2 class="font-heading text-5xl md:text-7xl lg:text-8xl text-white leading-none">
             DIY statt<br />Konzern.<br />
-            <span style="color: var(--color-primary);">Leidenschaft</span><br />statt Profit.
+            <span style="color: var(--color-primary-text);">Leidenschaft</span><br />statt Profit.
           </h2>
         </div>
 
@@ -164,7 +164,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
       transform: translate(-50%, -50%);
       font-family: var(--font-heading);
       font-size: clamp(4rem, 18vw, 14rem);
-      color: var(--color-primary);
+      color: var(--color-primary-text);
       opacity: 0.04;
       white-space: nowrap;
       pointer-events: none;
@@ -207,7 +207,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
         <div
           data-reveal
           class="mb-10 rounded-sm overflow-hidden"
-          style="border: 2px solid var(--color-primary); box-shadow: 0 0 40px var(--color-glow);"
+          style="border: 2px solid var(--color-primary);"
         >
           <div class="grid grid-cols-1 lg:grid-cols-2">
             <!-- Image placeholder -->
@@ -266,11 +266,11 @@ const lineup2026 = lineup2026Raw.map(band => ({
               <div class="flex flex-wrap gap-2 mb-3">
                 <span class="badge-secondary">{band.genre}</span>
                 {band.origin && (
-                  <span class="text-xs" style="color: var(--color-text-muted);">📍 {band.origin}</span>
+                  <span class="text-sm" style="color: var(--color-text-muted);">📍 {band.origin}</span>
                 )}
               </div>
               <h3 class="font-heading text-3xl text-white mb-3">{band.name}</h3>
-              <p class="text-sm leading-relaxed flex-1" style="color: var(--color-text-muted);">
+              <p class="text-base leading-relaxed flex-1" style="color: var(--color-text-muted);">
                 {band.description}
               </p>
               <SocialLinks links={band.links} class="mt-4 pt-4" style="border-top: 1px solid var(--color-border);" />
