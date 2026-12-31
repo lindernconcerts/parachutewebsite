@@ -78,6 +78,9 @@ h1, h2, h3, h4 {
   .btn-secondary {
     @apply btn bg-secondary text-black;
   }
+  .btn-black {
+    @apply bg-black text-white;
+  }
   .btn-outline {
     @apply btn border-2 border-white text-white;
   }
@@ -89,12 +92,46 @@ h1, h2, h3, h4 {
     .btn-secondary:hover {
       filter: brightness(1.12);
     }
+    .btn-black:hover {
+      background: var(--color-white);
+      color: var(--color-black);
+    }
     .btn-outline:hover,
     .btn-ghost:hover {
       background: var(--color-white);
       border-color: var(--color-white);
       color: var(--color-black);
     }
+  }
+
+  /* --- Links --- */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .text-link-inline {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover,
+    .text-link-inline:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  /* --- Farbflächen: Fokusrahmen in lesbarer Farbe --- */
+  .on-magenta :focus-visible {
+    outline-color: var(--color-white);
+  }
+  .on-green :focus-visible {
+    outline-color: var(--color-black);
   }
 
   /* --- Card --- */
@@ -127,41 +164,6 @@ h1, h2, h3, h4 {
     @apply badge;
     background: var(--color-secondary);
     color: var(--color-black);
-  }
-}
-
-/* --- Animations --- */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-up {
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-.animate-fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
-.animate-fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
-.animate-fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
-
-@keyframes scrollPulse {
-  0%, 100% { transform: translateY(0);   opacity: 0.4; }
-  50%       { transform: translateY(7px); opacity: 1; }
-}
-
-.animate-scroll-indicator {
-  animation: scrollPulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-scroll-indicator,
-  .animate-fade-up,
-  .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2,
-  .animate-fade-up-delay-3 {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 }
 

@@ -300,7 +300,7 @@ src/
 │   ├── gallery/         Galerie-Vorschaubilder: {jahr}/1.jpg, 2.jpg
 │   └── historie/        Festival-Plakate: {jahr}.jpg oder {jahr}.png
 ├── components/
-│   ├── home/            Hero, DaysLeft (Tageszähler)
+│   ├── home/            PosterHero (Kopfbild), PosterWall (letzte Plakate), DaysLeft (Tageszähler)
 │   ├── layout/          Header (animiertes Mobile-Menü), Footer
 │   ├── bands/           BandCard
 │   └── ui/              SectionHeading, SocialLinks, BackToTop, Accordion

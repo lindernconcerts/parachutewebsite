@@ -15,11 +15,13 @@ interface Props {
   /** Sofort laden, nur für das Bild ganz oben */
   priority?: boolean;
   quality?: number;
+  /** Foto oder Plakat vom Festival selbst (zählt im Test der Startseite) */
+  festival?: boolean;
   class?: string;
 }
 
 const {
-  src, alt, widths = [400, 800], sizes = '100vw', fallback, priority = false, quality = 78, class: className,
+  src, alt, widths = [400, 800], sizes = '100vw', fallback, priority = false, quality = 78, festival = false, class: className,
 } = Astro.props;
 
 const image = typeof src === 'string' ? resolveImage(src) ?? (fallback ? resolveImage(fallback) : null) : src;
@@ -42,5 +44,6 @@ if (usable.length < widths.length) usable.push(full);
     fetchpriority={priority ? 'high' : undefined}
     decoding="async"
     class={className}
+    data-festival={festival || undefined}
   />
 )}

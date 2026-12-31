@@ -153,3 +153,15 @@ test('Weiterleitungen führen auf bestehende Seiten', () => {
   assert.equal(map['/tickets.html'], '/tickets/');
   assert.equal(map['/sitemap.xml'], '/sitemap-index.xml');
 });
+
+test('Startseite: Fallschirm, Region, Plakate', () => {
+  const home = page('/');
+  assert.match(home, /<h1[^>]*>\s*Parachute Festival\s*(<[^>]+>\s*)*Lindern/);
+  for (const words of ['Lastenfallschirm', 'Oldenburger Münsterland', `Lineup ${nextEdition.year}`]) {
+    assert.ok(text(home).includes(words), words);
+  }
+  const photos = [...home.matchAll(/<img\b[^>]*data-festival[^>]*>/g)];
+  assert.ok(photos.length >= 4, `nur ${photos.length} Festivalbilder`);
+  assert.ok(!home.includes('radial-gradient'));
+  if (nextEdition.lineup.length === 0) assert.ok(text(home).includes('Die ersten Bands geben wir bald bekannt.'));
+});

@@ -1,0 +1,80 @@
+---
+import Picture from '@/components/ui/Picture.astro';
+import historieData from '@/data/historie.json';
+import { resolveImage } from '@/lib/images';
+
+interface Props {
+  count?: number;
+}
+
+const { count = 5 } = Astro.props;
+const posters = historieData
+  .filter(e => !e.upcoming && !e.cancelled && resolveImage(e.poster))
+  .sort((a, b) => b.year - a.year)
+  .slice(0, count);
+---
+
+<ul class="wall">
+  {posters.map(e => (
+    <li>
+      <a href="/historie/">
+        <Picture
+          src={e.poster}
+          alt={`Plakat ${e.name}`}
+          widths={[280, 480]}
+          sizes="(min-width: 1024px) 230px, 62vw"
+          festival
+        />
+        <span>{e.year}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  /* Am Handy zum Wischen, ab Tablet nebeneinander */
+  .wall {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.5rem;
+    padding: 4px 1.5rem 1rem;
+    scroll-padding-inline: 1.5rem;
+  }
+  li {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+  a {
+    display: block;
+  }
+  a :global(img) {
+    width: 100%;
+    aspect-ratio: 1280 / 1810;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 200ms var(--ease-out);
+  }
+  span {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+  @media (min-width: 768px) {
+    .wall {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover :global(img) {
+      transform: translateY(-6px);
+    }
+  }
+</style>

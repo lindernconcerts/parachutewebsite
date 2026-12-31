@@ -1,0 +1,262 @@
+---
+import Picture from '@/components/ui/Picture.astro';
+import DaysLeft from './DaysLeft.astro';
+import ravens from '@/assets/images/logo.png';
+import { nextEdition } from '@/lib/edition';
+import { ticketCta } from '@/lib/season';
+
+const cta = ticketCta(nextEdition.ticketStatus);
+// Tag und Jahr stehen wie auf dem Plakat in zwei Zeilen
+const [, month, day] = nextEdition.date.slice(0, 10).split('-');
+---
+
+<!-- Der Lastenfallschirm ist das Dach der Seite, darunter gilt die Sprache des Plakats -->
+<section class="hero">
+  <div class="canopy">
+    <Picture
+      src="/images/gallery/2026/2.JPG"
+      alt="Der Lastenfallschirm über dem Festivalgelände, von unten fotografiert"
+      widths={[640, 1100, 1700]}
+      sizes="100vw"
+      quality={70}
+      priority
+      festival
+    />
+  </div>
+
+  <div class="field on-magenta">
+    <div class="container layout">
+      <div class="words">
+        <h1>Parachute Festival <span>Lindern</span></h1>
+        <p class="tagline">Rock und Punk unterm Fallschirm</p>
+        <p class="days"><DaysLeft date={nextEdition.date} /></p>
+        <div class="actions">
+          <a href="/tickets/" class="btn btn-black text-xl">{cta.label}</a>
+          <a href="#rueckblick" class="text-link">So war {nextEdition.year - 1}</a>
+        </div>
+      </div>
+
+      <p class="bubble">
+        <time datetime={nextEdition.date.slice(0, 10)}>{day}.{month}.<br />{nextEdition.year}</time>
+        <span class="place">Schützenplatz<br />Lindern</span>
+      </p>
+
+      <Picture
+        src={ravens}
+        alt=""
+        widths={[320, 675]}
+        sizes="(min-width: 1024px) 560px, 220px"
+        quality={85}
+        priority
+        class="ravens"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    overflow: hidden;
+    background: var(--color-primary);
+  }
+
+  .canopy {
+    height: 204px;
+    overflow: hidden;
+  }
+  .canopy :global(img) {
+    width: 100%;
+    height: calc(100% + 24px);
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+
+  .field {
+    position: relative;
+    /* Die Punkte laufen wie auf dem Plakat aus der Ecke heraus */
+    background: var(--color-primary) url('/images/halftone.svg') no-repeat right top / 230px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'bubble ravens' 'words words';
+    column-gap: 0.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .bubble {
+    grid-area: bubble;
+    align-self: end;
+    position: relative;
+    z-index: 1;
+    margin-top: -84px;
+    margin-left: -0.5rem;
+    padding: 1.6rem 1.75rem 2.6rem 1.25rem;
+    background: var(--color-black);
+    clip-path: polygon(0 11%, 100% 0, 91% 80%, 45% 84%, 33% 100%, 29% 85%, 4% 88%);
+    font-family: var(--font-heading);
+    color: var(--color-white);
+    line-height: 0.92;
+  }
+  .bubble time {
+    display: block;
+    font-size: 2.875rem;
+    color: var(--color-secondary);
+  }
+  .place {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .layout :global(.ravens) {
+    grid-area: ravens;
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    justify-self: end;
+    align-self: end;
+    margin-top: -104px;
+  }
+
+  .words {
+    grid-area: words;
+    margin-top: 1.25rem;
+  }
+  h1 {
+    /* „Parachute Festival“ ist rund 6,4 Schriftgrößen breit und bleibt so in einer Zeile */
+    font-size: 13.2vw;
+    line-height: 0.9;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  h1 span {
+    display: block;
+  }
+  .tagline {
+    margin-top: 0.75rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .days {
+    margin-top: 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .canopy {
+      height: 34vh;
+      min-height: 240px;
+    }
+    .bubble {
+      justify-self: start;
+      padding: 2.4rem 3.5rem 3.8rem 2rem;
+    }
+    .bubble time {
+      font-size: 4rem;
+    }
+    .place {
+      font-size: 1.625rem;
+    }
+    .layout :global(.ravens) {
+      max-width: 340px;
+      margin-top: -180px;
+    }
+    h1 {
+      font-size: clamp(4.75rem, 11vw, 6.25rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .canopy {
+      height: clamp(180px, 29vh, 400px);
+    }
+    .field {
+      background-size: 520px;
+    }
+    .layout {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-areas: 'bubble ravens' 'words ravens';
+      grid-template-rows: auto 1fr;
+      padding-bottom: 3rem;
+    }
+    .bubble {
+      margin-top: -168px;
+    }
+    .layout :global(.ravens) {
+      max-width: 540px;
+      margin-top: -170px;
+      align-self: start;
+    }
+    .words {
+      margin-top: 1rem;
+    }
+    h1 {
+      font-size: clamp(4.5rem, 7vw, 6.5rem);
+    }
+    .tagline {
+      font-size: 1.5rem;
+    }
+    .days {
+      font-size: 2.25rem;
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* Flache Laptop-Bildschirme: Der Knopf bleibt im ersten Bild */
+  @media (min-width: 1024px) and (max-height: 800px) {
+    .layout :global(.ravens) {
+      max-width: 440px;
+      margin-top: -140px;
+    }
+    .canopy {
+      height: 170px;
+      min-height: 0;
+    }
+    .bubble {
+      margin-top: -140px;
+      padding-block: 1.5rem 2.25rem;
+    }
+    .bubble time {
+      font-size: 3.25rem;
+    }
+    .words {
+      margin-top: 0.5rem;
+    }
+    .tagline {
+      margin-top: 0.5rem;
+      font-size: 1.25rem;
+    }
+    h1 {
+      font-size: 4.5rem;
+    }
+    .days {
+      margin-top: 0.75rem;
+      font-size: 1.75rem;
+    }
+  }
+
+  /* Einzige inszenierte Bewegung: Der Schirm senkt sich */
+  @media (prefers-reduced-motion: no-preference) {
+    .canopy :global(img) {
+      animation: canopy-down 600ms var(--ease-out) backwards;
+    }
+  }
+  @keyframes canopy-down {
+    from {
+      transform: translateY(-24px);
+    }
+  }
+</style>

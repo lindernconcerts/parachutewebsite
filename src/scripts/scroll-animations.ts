@@ -1,42 +1,28 @@
 import { animate } from 'motion';
 
+/** Lässt Elemente mit data-reveal einmal erscheinen, wenn sie ins Bild kommen. */
 export function initScrollAnimations(): void {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  if (reducedMotion) {
-    // Make all reveal elements visible immediately
-    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
-    return;
-  }
-
-  // Set initial state for all reveal elements
-  document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(28px)';
-  });
+  // Was beim Laden schon zu sehen ist, bleibt stehen, sonst würde es kurz verschwinden
+  const elements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+    el => el.getBoundingClientRect().top > window.innerHeight,
+  );
+  for (const el of elements) el.style.opacity = '0';
 
   const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-
-        const el = entry.target as HTMLElement;
-        const delay = parseFloat(el.dataset.revealDelay ?? '0');
-
+    entries => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
         animate(
-          el,
-          { opacity: [0, 1], transform: ['translateY(28px)', 'translateY(0px)'] },
-          { duration: 0.55, delay, easing: [0.16, 1, 0.3, 1] }
+          target,
+          { opacity: [0, 1], transform: ['translateY(20px)', 'translateY(0px)'] },
+          { duration: 0.5, delay: Number((target as HTMLElement).dataset.revealDelay ?? 0), ease: [0.23, 1, 0.32, 1] },
         );
-
-        observer.unobserve(el);
-      });
+      }
     },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    { rootMargin: '0px 0px -40px 0px' },
   );
-
-  document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+  for (const el of elements) observer.observe(el);
 }
