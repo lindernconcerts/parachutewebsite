@@ -26,26 +26,40 @@ Grobe Reihenfolge: erst alles vorbereiten und testen, dann deployen wenn der Vor
 
 ---
 
-### 1. Festivaldatum, Ort & Countdown
+### 1. Festivaldatum, Ort & Ticketstatus
 
 **Datei:** `src/data/site.json`
 
-Hier startet jede Vorbereitung. Alle Countdowns auf Startseite und Tickets-Seite ziehen ihren Wert automatisch aus dieser Datei.
+Hier startet jede Vorbereitung. Kopfzeile, Startseite, Tickets, Historie, Anreise und die Eventdaten für Google lesen ihre Angaben aus `nextEdition`.
 
 ```json
 "nextEdition": {
-  "date": "2027-04-24T17:00:00+02:00",   ← ISO-Datum mit Uhrzeit (CEST = +02:00)
-  "dateDisplay": "24. April 2027",        ← Anzeige-Text überall auf der Seite
-  "location": "Schützenplatz, Lindern (Oldenburg)"
-},
-"futureEdition": {
-  "date": "2028-04-...",                  ← Übernächstes Jahr schon eintragen
-  "dateDisplay": "... 2028",
-  "location": "..."
+  "year": 2027,
+  "date": "2027-04-24T17:00:00+02:00",
+  "endDate": "2027-04-25T02:00:00+02:00",
+  "dateDisplay": "24. April 2027",
+  "location": "Schützenplatz, Lindern (Oldenburg)",
+  "ticketStatus": "soon",
+  "ticketsUrl": null,
+  "presaleStart": null,
+  "doors": null,
+  "pricePresale": null,
+  "priceDoor": null,
+  "lineup": []
 }
 ```
 
-Nach Ablauf von `nextEdition` springt der Countdown automatisch auf `futureEdition` – kein weiterer Eingriff nötig.
+| Feld | Bedeutung |
+|---|---|
+| `date`, `endDate` | Beginn und Ende mit Uhrzeit (Sommerzeit = `+02:00`) |
+| `ticketStatus` | `"soon"` = VVK noch nicht gestartet, `"open"` = VVK läuft, `"soldout"` = ausverkauft. Steuert alle Ticket-Knöpfe und Hinweise |
+| `ticketsUrl` | Link zu Eventfrog, zum Beispiel `"https://eventfrog.de/..."` |
+| `presaleStart` | VVK-Start als Text, zum Beispiel `"1. Februar 2027"` |
+| `doors` | Einlass als Text, zum Beispiel `"17 Uhr"` |
+| `pricePresale`, `priceDoor` | Preise in Euro als Zahl, zum Beispiel `15` |
+| `lineup` | Band-IDs aus `bands.json`, Headliner zuerst |
+
+Was noch nicht feststeht, bleibt `null`. Dann erscheint es nicht auf der Seite. Der Tageszähler („Noch 114 Tage“) rechnet sich selbst aus.
 
 **Location wechseln:** Falls das Festival an einem neuen Ort stattfindet, zusätzlich anpassen:
 
@@ -97,31 +111,12 @@ Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss au
 
 ---
 
-### 3. Startseite – Lineup aktualisieren
+### 3. Lineup veröffentlichen
 
-**Datei:** `src/pages/index.astro`
+1. Bands in `src/data/bands.json` anlegen (siehe Abschnitt 4).
+2. Ihre IDs in `src/data/site.json` bei `nextEdition.lineup` eintragen, Headliner zuerst: `"lineup": ["band-1", "band-2"]`
 
-Das Lineup-Array umbenennen (z. B. `lineup2026` → `lineup2027`) und befüllen:
-
-```js
-const lineup2027 = [
-  {
-    name: 'Bandname',
-    role: 'Headliner',       // oder 'Support'
-    genre: 'Punk Rock',
-    origin: 'Stadt',
-    image: '/images/bands/bandname.jpg',
-    description: 'Beschreibung der Band für die Startseite.',
-    links: { instagram: 'https://...', spotify: 'https://...' },
-    highlight: true,         // true = großes Headliner-Layout, false = Support-Grid
-  },
-];
-```
-
-In der gleichen Datei weiter unten auch anpassen:
-- `eyebrow`-Text (z. B. "Lineup 2026" → "Lineup 2027")
-- `subtitle`-Text mit Datum des letzten Festivals
-- JSON-LD Event-Schema: `startDate`, `endDate`, Bands und Ort aktualisieren
+Die Startseite und die Eventdaten für Google aktualisieren sich damit.
 
 ---
 
@@ -160,14 +155,15 @@ Die Suche, A-Z-Filter und Jahresfilter aktualisieren sich automatisch.
 
 ---
 
-### 5. Ticketing einbetten
+### 5. Vorverkauf öffnen
 
-Sobald der Eventfrog-Vorverkauf aktiv ist, den Platzhalter-Block in `src/pages/tickets.astro` durch den echten Widget-Code ersetzen. Den Platzhalter-Block suchen (Kommentar `<!-- Eventfrog Platzhalter -->`) und durch den Einbettungscode von Eventfrog ersetzen.
+In `src/data/site.json` bei `nextEdition`:
 
-Außerdem in `src/data/site.json` die Ticket-URL eintragen:
-```json
-"ticketsUrl": "https://eventfrog.de/..."
-```
+1. `ticketsUrl` mit dem Eventfrog-Link füllen
+2. `pricePresale` und `priceDoor` eintragen
+3. `ticketStatus` auf `"open"` setzen
+
+Alle Knöpfe heißen dann „Tickets sichern“. Wenn alles weg ist: `"soldout"`.
 
 ---
 
@@ -275,7 +271,6 @@ Nach dem Festivalwechsel diese Dateien prüfen:
 | `public/llms-full.txt` | Vergangene und nächste Edition, technische Infos |
 | `public/ai.txt` | `Updated`-Datum auf aktuelles Datum setzen |
 | `public/.well-known/security.txt` | `Expires`-Datum um ein Jahr verlängern |
-| `src/pages/index.astro` | JSON-LD MusicEvent-Schema: Datum, Bands, Ort |
 | `src/layouts/BaseLayout.astro` | Organization-Schema: nur bei Adress- oder Kontaktänderungen |
 
 ---
@@ -304,7 +299,7 @@ public/                  Statische Dateien (werden 1:1 deployed)
 
 src/
 ├── components/
-│   ├── home/            Hero, Countdown (mit SSR-Fallback)
+│   ├── home/            Hero, DaysLeft (Tageszähler)
 │   ├── layout/          Header (animiertes Mobile-Menü), Footer
 │   ├── bands/           BandCard
 │   └── ui/              SectionHeading, SocialLinks, BackToTop, Accordion
@@ -323,7 +318,11 @@ src/
 ├── layouts/
 │   ├── BaseLayout.astro HTML-Shell, Preload-Links, Meta-Tags, JSON-LD
 │   └── PageLayout.astro Wrapper mit Header, Footer und Back-to-Top
+├── lib/
+│   └── season.ts        Tageszähler, Ticket-Texte und Eventdaten aus site.json
 └── pages/               Eine .astro Datei pro Seite
+
+tests/                   Prüfungen: erst bauen, dann node --test tests/season.test.mjs tests/site.test.mjs
 ```
 
 ---

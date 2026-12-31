@@ -4,8 +4,12 @@ import Hero from '@/components/home/Hero.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
 import bandsData from '@/data/bands.json';
+import { nextEdition } from '@/lib/edition';
+import { eventJsonLd, ticketCta } from '@/lib/season';
 
 const bandsById = new Map(bandsData.map(b => [b.id, b]));
+const cta = ticketCta(nextEdition.ticketStatus);
+const event = eventJsonLd(nextEdition, nextEdition.lineup.map(id => bandsById.get(id)?.name ?? id));
 
 const lineup2026Raw = [
   {
@@ -16,7 +20,7 @@ const lineup2026Raw = [
     origin: '',
     image: '/images/bands/rogers.jpg',
     description:
-      'Die Düsseldorfer Punkrock-Legende kommt nach Lindern! Nach einem erfolgreichen Festivalsommer und dem Chart-Erfolg von „Rambazamba & Randale" bringen Rogers genau die explosive Live-Energie auf unsere Bühne, für die sie seit Jahren bekannt sind. Unter dem Motto „Das war ein geiler Abend!" schaffen sie unvergessliche Konzertmomente voller Leidenschaft, Schweiß und ehrlichem Punkrock.',
+      'Die Düsseldorfer Punkrock-Legende kam nach Lindern! Nach dem Chart-Erfolg von „Rambazamba & Randale“ brachten Rogers genau die explosive Live-Energie auf unsere Bühne, für die sie seit Jahren bekannt sind. Unter dem Motto „Das war ein geiler Abend!“ schafften sie unvergessliche Konzertmomente voller Leidenschaft, Schweiß und ehrlichem Punkrock.',
     links: {
       instagram: 'https://www.instagram.com/rogersband/',
       spotify: 'https://open.spotify.com/artist/rogers',
@@ -71,54 +75,9 @@ const lineup2026 = lineup2026Raw.map(band => ({
   title="Parachute Festival"
   description="Kein Kommerz, kein Schnickschnack – das Parachute Festival Lindern. Ehrlicher Rock, ehrenamtlich organisiert, von der Community getragen. Am 24. April 2027 in Lindern (Oldenburg)."
   heroFullBleed={true}
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "MusicEvent",
-    "name": "Parachute Festival 2027",
-    "description": "Ehrenamtliches Rockfestival in Lindern (Oldenburg). Non-profit, handgemacht, seit 2000.",
-    "startDate": "2027-04-24T17:00:00+02:00",
-    "endDate": "2027-04-25T02:00:00+02:00",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "Schützenplatz Lindern",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Am Schützenpl.",
-        "addressLocality": "Lindern",
-        "postalCode": "49699",
-        "addressCountry": "DE"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 52.8446,
-        "longitude": 7.7671
-      }
-    },
-    "organizer": {
-      "@type": "Organization",
-      "name": "Projektunterstützungsverein Lindern e.V.",
-      "url": "https://parachutefestival.de",
-      "email": "lindernconcerts@gmail.com"
-    },
-    "performer": [
-      { "@type": "MusicGroup", "name": "Rogers" },
-      { "@type": "MusicGroup", "name": "Farewell Spit" },
-      { "@type": "MusicGroup", "name": "Liebe 3000" },
-      { "@type": "MusicGroup", "name": "DRAUF" }
-    ],
-    "offers": {
-      "@type": "Offer",
-      "url": "https://parachutefestival.de/tickets",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "EUR"
-    },
-    "image": "https://parachutefestival.de/images/Logo.png",
-    "url": "https://parachutefestival.de"
-  }}
+  jsonLd={event}
 >
-  <!-- Hero + Countdown -->
+  <!-- Hero -->
   <Hero />
 
   <!-- Highlights Strip -->
@@ -184,7 +143,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
             und einer familiären Crowd feiern wir jedes Jahr ein Festival, das bewusst anders ist.
           </p>
           <p class="text-lg md:text-xl font-semibold text-white">
-            Am 24. April 2027 ist es wieder so weit.
+            Am {nextEdition.dateDisplay} ist es wieder so weit.
           </p>
           <p class="text-sm font-bold tracking-widest uppercase" style="color: var(--color-eyebrow);">
             Non-Profit seit 2000
@@ -280,9 +239,6 @@ const lineup2026 = lineup2026Raw.map(band => ({
                 {band.description}
               </p>
               <SocialLinks links={band.links} class="mb-6" />
-              <p class="text-sm font-semibold" style="color: var(--color-primary);">
-                Es wird laut. Es wird wild. Und es wird garantiert ein geiler Abend. 🤘
-              </p>
             </div>
           </div>
         </div>
@@ -344,13 +300,13 @@ const lineup2026 = lineup2026Raw.map(band => ({
     ></div>
     <div class="container relative z-10 text-center py-20 md:py-28">
       <p class="font-heading text-lg tracking-widest uppercase text-black/60 mb-3">
-        Lindern · 24. April 2027
+        Lindern · {nextEdition.dateDisplay}
       </p>
       <h2 class="font-heading text-6xl md:text-8xl lg:text-9xl text-black leading-none mb-6">
         Dabei sein.
       </h2>
       <p class="text-base md:text-lg text-black/70 max-w-md mx-auto mb-10">
-        Sei dabei bevor es ausverkauft ist. Das Parachute Festival macht sich schnell rar.
+        {cta.note}
       </p>
       <a
         href="/tickets"
@@ -359,7 +315,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
         onmouseover="this.style.boxShadow='0 6px 32px rgba(0,0,0,0.5)'; this.style.transform='translateY(-2px)';"
         onmouseout="this.style.boxShadow='0 4px 24px rgba(0,0,0,0.3)'; this.style.transform='';"
       >
-        Jetzt Tickets sichern
+        {cta.label}
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
         </svg>

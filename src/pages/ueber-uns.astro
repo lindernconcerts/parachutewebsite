@@ -1,6 +1,8 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { nextEdition } from '@/lib/edition';
+import { ticketCta } from '@/lib/season';
 ---
 
 <PageLayout
@@ -189,7 +191,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
         Komm vorbei und überzeug dich selbst.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/tickets" class="btn-primary">Tickets holen</a>
+        <a href="/tickets" class="btn-primary">{ticketCta(nextEdition.ticketStatus).label}</a>
         <a href="/kontakt" class="btn-outline">Kontakt aufnehmen</a>
       </div>
     </div>

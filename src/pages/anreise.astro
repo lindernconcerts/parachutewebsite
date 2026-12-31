@@ -3,8 +3,9 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import MapEmbed from '@/components/MapEmbed.astro';
 import siteData from '@/data/site.json';
+import { nextEdition } from '@/lib/edition';
 
-const { maps, nextEdition } = siteData;
+const { maps } = siteData;
 
 const taxiCompanies = [
   {
@@ -46,7 +47,7 @@ const taxiCompanies = [
 
 <PageLayout
   title="Anreise"
-  description="Anreise zum Parachute Festival 2026 – Schützenplatz, 49699 Lindern (Oldenburg). Alle Infos zu Parken, Zug und Taxi."
+  description={`Anreise zum Parachute Festival ${nextEdition.year} – Schützenplatz, 49699 Lindern (Oldenburg). Alle Infos zu Parken, Zug und Taxi.`}
 >
   <!-- Page Header -->
   <section
@@ -58,7 +59,7 @@ const taxiCompanies = [
       <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white">Anreise</h1>
       <p class="mt-4 text-lg font-semibold text-white">{maps.address}</p>
       <p class="mt-1" style="color: var(--color-text-muted);">
-        Das Parachute Festival {nextEdition.dateDisplay.split(' ').pop()} findet auf dem Schützenplatz
+        Das Parachute Festival {nextEdition.year} findet auf dem Schützenplatz
         in 49699 Lindern (Oldenburg) statt.
       </p>
     </div>

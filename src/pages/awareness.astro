@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import { nextEdition } from '@/lib/edition';
 ---
 
 <PageLayout
@@ -23,7 +24,7 @@ import PageLayout from '@/layouts/PageLayout.astro';
 
         <!-- Intro -->
         <p>
-          Das Parachute Festival 2026 steht für ein sicheres, respektvolles Miteinander.
+          Das Parachute Festival {nextEdition.year} steht für ein sicheres, respektvolles Miteinander.
           Dieses Konzept beschreibt Strukturen, Zuständigkeiten und Handlungsabläufe
           zum Schutz aller Beteiligten.
         </p>

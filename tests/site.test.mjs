@@ -1,0 +1,62 @@
+// Prüft das gebaute HTML in dist/. Vorher: npm run build
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const dist = join(root, 'dist');
+assert.ok(existsSync(dist), 'dist/ fehlt, erst "npm run build" ausführen');
+
+const { nextEdition } = JSON.parse(readFileSync(join(root, 'src/data/site.json'), 'utf8'));
+
+const pages = readdirSync(dist, { recursive: true })
+  .filter(f => f.endsWith('.html'))
+  .map(f => ({
+    path: '/' + f.replaceAll('\\', '/').replace(/index\.html$/, ''),
+    html: readFileSync(join(dist, f), 'utf8'),
+  }));
+const page = path => {
+  const found = pages.find(p => p.path === path);
+  assert.ok(found, `Seite ${path} fehlt`);
+  return found.html;
+};
+const text = html =>
+  html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ');
+const jsonLd = html =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+
+function assertNowhere(needles, pick = p => text(p.html)) {
+  for (const p of pages) {
+    const haystack = pick(p);
+    for (const needle of needles) {
+      assert.ok(!haystack.includes(needle), `${p.path} enthält "${needle}"`);
+    }
+  }
+}
+
+test('keine veralteten Angaben zum Festivaljahr', () => {
+  assertNowhere(
+    ['Bis zum nächsten Jahr', 'Ticket für 2026', 'Festival 2026 findet', 'Festival 2026 steht', 'bevor es ausverkauft ist'],
+    p => p.html,
+  );
+});
+
+test('kein Kaufaufruf, solange es nichts zu kaufen gibt', { skip: nextEdition.ticketStatus !== 'soon' }, () => {
+  assertNowhere(['Tickets sichern', 'Tickets kaufen', 'Tickets holen'], p => p.html);
+});
+
+test('Eventdaten der Startseite behaupten nichts Offenes', () => {
+  const event = jsonLd(page('/')).find(d => d['@type'] === 'MusicEvent');
+  assert.ok(event);
+  assert.equal(event.startDate, nextEdition.date);
+  assert.equal('performer' in event, nextEdition.lineup.length > 0);
+  if (nextEdition.ticketStatus === 'soon') assert.ok(!('offers' in event));
+});

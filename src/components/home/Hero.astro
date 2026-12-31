@@ -1,8 +1,9 @@
 ---
-import Countdown from './Countdown.astro';
-import siteData from '@/data/site.json';
+import DaysLeft from './DaysLeft.astro';
+import { nextEdition } from '@/lib/edition';
+import { ticketCta } from '@/lib/season';
 
-const { nextEdition, futureEdition } = siteData;
+const cta = ticketCta(nextEdition.ticketStatus);
 ---
 
 <section
@@ -38,25 +39,22 @@ const { nextEdition, futureEdition } = siteData;
       DIY. Non Profit. Lindern (Oldenburg).
     </p>
 
-    <!-- Countdown -->
+    <!-- Tage bis zum Festival -->
     <div class="mb-10 animate-fade-up animate-fade-up-delay-2">
-      <Countdown
-        targetDate={nextEdition.date}
-        dateDisplay={nextEdition.dateDisplay}
-        location={nextEdition.location}
-        futureDate={futureEdition.date}
-        futureDateDisplay={futureEdition.dateDisplay}
-        futureLocation={futureEdition.location}
-      />
+        <p class="font-heading text-5xl md:text-7xl text-white leading-none">
+          <DaysLeft date={nextEdition.date} />
+        </p>
+        <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
+        <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
     </div>
 
     <!-- CTAs -->
     <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up animate-fade-up-delay-3">
       <a href="/tickets" class="btn-primary text-xl px-10 py-4">
-        Tickets sichern
+        {cta.label}
       </a>
       <a href="/band-library" class="btn-outline text-xl px-10 py-4">
-        Lineup entdecken
+        Wer schon hier war
       </a>
     </div>
   </div>

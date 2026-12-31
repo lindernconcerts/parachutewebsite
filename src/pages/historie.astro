@@ -1,11 +1,12 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import Countdown from '@/components/home/Countdown.astro';
+import DaysLeft from '@/components/home/DaysLeft.astro';
 import HistorieBandEntry from '@/components/bands/HistorieBandEntry.astro';
 import historieData from '@/data/historie.json';
 import bandsData from '@/data/bands.json';
-import siteData from '@/data/site.json';
+import { nextEdition } from '@/lib/edition';
+import { ticketCta } from '@/lib/season';
 
 const bandsById = new Map(bandsData.map(b => [b.id, b]));
 
@@ -14,7 +15,7 @@ const upcoming = sorted.find(e => e.upcoming);
 const parachute = sorted.filter(e => e.era === 'parachute' && !e.upcoming);
 const osterrock = sorted.filter(e => e.era === 'osterrock');
 
-const { nextEdition, futureEdition } = siteData;
+const cta = ticketCta(nextEdition.ticketStatus);
 ---
 
 <PageLayout
@@ -36,7 +37,7 @@ const { nextEdition, futureEdition } = siteData;
     </div>
   </section>
 
-  <!-- 2027: Nächstes Festival mit Countdown -->
+  <!-- 2027: Nächstes Festival -->
   {upcoming && (
     <section
       class="py-16 relative overflow-hidden"
@@ -50,16 +51,13 @@ const { nextEdition, futureEdition } = siteData;
       <div class="container relative z-10 text-center">
         <span class="badge-primary mb-6 inline-block text-base px-4 py-1">Das nächste Festival</span>
         <h2 class="font-heading text-5xl md:text-7xl text-white mb-10">{upcoming.name}</h2>
-        <Countdown
-          targetDate={futureEdition.date}
-          dateDisplay={futureEdition.dateDisplay}
-          location={futureEdition.location}
-          futureDate={futureEdition.date}
-          futureDateDisplay={futureEdition.dateDisplay}
-          futureLocation={futureEdition.location}
-        />
+        <p class="font-heading text-5xl md:text-7xl text-white leading-none">
+          <DaysLeft date={nextEdition.date} />
+        </p>
+        <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
+        <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
         <div class="mt-10">
-          <a href="/tickets" class="btn-primary">Tickets sichern</a>
+          <a href="/tickets" class="btn-primary">{cta.label}</a>
         </div>
       </div>
     </section>
@@ -244,8 +242,8 @@ const { nextEdition, futureEdition } = siteData;
   <section class="section" style="background: var(--color-bg-section);">
     <div class="container text-center">
       <p class="font-heading text-5xl text-white mb-2">Teil der Geschichte werden?</p>
-      <p class="mb-8" style="color: var(--color-text-muted);">Dann schnapp dir ein Ticket für 2026!</p>
-      <a href="/tickets" class="btn-primary">Tickets sichern</a>
+      <p class="mb-8" style="color: var(--color-text-muted);">Dann sei am {nextEdition.dateDisplay} dabei!</p>
+      <a href="/tickets" class="btn-primary">{cta.label}</a>
     </div>
   </section>
 </PageLayout>

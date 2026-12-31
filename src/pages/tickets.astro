@@ -1,17 +1,19 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
-import Countdown from '@/components/home/Countdown.astro';
+import DaysLeft from '@/components/home/DaysLeft.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import siteData from '@/data/site.json';
+import { nextEdition } from '@/lib/edition';
+import { ticketCta } from '@/lib/season';
 
-const { nextEdition, futureEdition } = siteData;
+const cta = ticketCta(nextEdition.ticketStatus);
 ---
 
 <PageLayout
   title="Tickets"
-  description="Tickets für das Parachute Festival Lindern sichern – günstig im Vorverkauf über Eventfrog oder an der Abendkasse. Non-profit, ehrlicher Rock in Lindern (Oldenburg)."
+  description="Alles zu Tickets für das Parachute Festival Lindern: Vorverkauf über Eventfrog und Abendkasse. Non-profit, ehrlicher Rock in Lindern (Oldenburg)."
 >
-  <!-- Page Header with Countdown -->
+  <!-- Page Header -->
   <section
     class="py-12 md:py-20 text-center relative overflow-hidden"
     style="background: var(--color-bg-section); border-bottom: 1px solid var(--color-border);"
@@ -27,14 +29,12 @@ const { nextEdition, futureEdition } = siteData;
       <p class="eyebrow mb-4">Dabei sein</p>
       <h1 class="font-heading text-4xl sm:text-6xl md:text-8xl text-white mb-12">Tickets</h1>
 
-      <Countdown
-        targetDate={nextEdition.date}
-        dateDisplay={nextEdition.dateDisplay}
-        location={nextEdition.location}
-        futureDate={futureEdition.date}
-        futureDateDisplay={futureEdition.dateDisplay}
-        futureLocation={futureEdition.location}
-      />
+        <p class="font-heading text-5xl md:text-7xl text-white leading-none">
+          <DaysLeft date={nextEdition.date} />
+        </p>
+        <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
+        <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
+        <p class="mt-6 max-w-xl mx-auto" style="color: var(--color-text-muted);">{cta.note}</p>
     </div>
   </section>
 
@@ -43,7 +43,7 @@ const { nextEdition, futureEdition } = siteData;
     <div class="container max-w-3xl">
       <SectionHeading
         title="So kommst du rein"
-        subtitle="Online ist günstiger – und sicherer. Also: nicht zu lange warten!"
+        subtitle="Online ist günstiger – und sicherer."
         variant="raw"
       />
 
@@ -88,10 +88,9 @@ const { nextEdition, futureEdition } = siteData;
           style="background: var(--color-bg-card);"
         >
           <div class="text-5xl mb-6">🎸</div>
-          <h3 class="font-heading text-4xl text-white mb-4">VVK startet bald!</h3>
+          <h3 class="font-heading text-4xl text-white mb-4">VVK startet später</h3>
           <p class="text-base max-w-md leading-relaxed mb-6" style="color: var(--color-text-muted);">
-            Das Ticketportal wird hier eingebettet, sobald der Vorverkauf offiziell startet.
-            Folgt uns auf Social Media, um keinen Start zu verpassen!
+            {cta.note}
           </p>
           <div class="flex flex-col sm:flex-row gap-3 justify-center">
             <a
