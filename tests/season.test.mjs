@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { daysUntil, daysLabel, ticketCta, eventJsonLd } from '../src/lib/season.ts';
+import { daysUntil, daysLabel, ticketCta, eventJsonLd, formatEuro } from '../src/lib/season.ts';
 
 const T = '2027-04-24T17:00:00+02:00';
 const edition = {
@@ -61,4 +61,10 @@ test('eventJsonLd nennt Bands und Tickets, sobald sie feststehen', () => {
   // offen, aber ohne Preis oder Link: lieber kein Angebot als ein halbes
   assert.ok(!('offers' in eventJsonLd({ ...open, pricePresale: null }, [])));
   assert.ok(!('offers' in eventJsonLd({ ...open, ticketsUrl: null }, [])));
+});
+
+test('formatEuro: glatte Beträge ohne Cent, Offenes bleibt offen', () => {
+  assert.equal(formatEuro(15), '15\u00a0€');
+  assert.equal(formatEuro(12.5), '12,50\u00a0€');
+  assert.equal(formatEuro(null), null);
 });

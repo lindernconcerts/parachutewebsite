@@ -2,10 +2,17 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import MapEmbed from '@/components/MapEmbed.astro';
+import FactList from '@/components/ui/FactList.astro';
 import siteData from '@/data/site.json';
 import { nextEdition } from '@/lib/edition';
 
 const { maps } = siteData;
+
+const facts = [
+  { label: 'Datum', value: nextEdition.dateDisplay },
+  { label: 'Einlass', value: nextEdition.doors },
+  { label: 'Ort', value: maps.address },
+];
 
 const taxiCompanies = [
   {
@@ -57,11 +64,7 @@ const taxiCompanies = [
     <div class="container">
       <p class="eyebrow mb-4">So findet ihr uns</p>
       <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Anreise</h1>
-      <p class="mt-4 text-lg font-semibold text-white">{maps.address}</p>
-      <p class="mt-1" style="color: var(--color-text-muted);">
-        Das Parachute Festival {nextEdition.year} findet auf dem Schützenplatz
-        in 49699 Lindern (Oldenburg) statt.
-      </p>
+      <FactList rows={facts} class="mt-8 sm:!flex sm:flex-wrap sm:justify-center sm:!gap-x-14" />
     </div>
   </section>
 

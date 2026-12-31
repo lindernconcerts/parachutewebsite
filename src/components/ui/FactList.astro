@@ -1,0 +1,35 @@
+---
+interface Props {
+  /** Zeilen ohne Wert (null) stehen noch nicht fest und erscheinen nicht. */
+  rows: { label: string; value: string | null }[];
+  class?: string;
+}
+
+const { rows, class: className } = Astro.props;
+---
+
+<dl class:list={['facts', className]}>
+  {rows.filter(row => row.value !== null).map(row => (
+    <div>
+      <dt>{row.label}</dt>
+      <dd>{row.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    gap: 1.125rem;
+  }
+  dt {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  dd {
+    margin: 0.125rem 0 0;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1.05;
+  }
+</style>

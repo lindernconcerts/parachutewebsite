@@ -62,6 +62,13 @@ export function ticketCta(status: TicketStatus): { label: string; note: string }
   return CTA[status];
 }
 
+/** 15 → „15 €“, 12.5 → „12,50 €“. null bleibt null (steht noch nicht fest). */
+export function formatEuro(price: number | null): string | null {
+  if (price === null) return null;
+  const digits = Number.isInteger(price) ? 0 : 2;
+  return `${price.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits })}\u00a0€`;
+}
+
 /** schema.org-Daten zum Festival. Was noch offen ist, fehlt, statt geraten zu werden. */
 export function eventJsonLd(edition: Edition, bandNames: string[]): Record<string, unknown> {
   const event: Record<string, unknown> = {
@@ -93,7 +100,7 @@ export function eventJsonLd(edition: Edition, bandNames: string[]): Record<strin
       url: SITE,
       email: 'lindernconcerts@gmail.com',
     },
-    image: `${SITE}/images/Logo.png`,
+    image: `${SITE}/images/og-${edition.year}.jpg`,
     url: `${SITE}/`,
   };
   if (bandNames.length > 0) {

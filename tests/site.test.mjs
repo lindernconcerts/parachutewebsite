@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
@@ -164,4 +165,28 @@ test('Startseite: Fallschirm, Region, Plakate', () => {
   assert.ok(photos.length >= 4, `nur ${photos.length} Festivalbilder`);
   assert.ok(!home.includes('radial-gradient'));
   if (nextEdition.lineup.length === 0) assert.ok(text(home).includes('Die ersten Bands geben wir bald bekannt.'));
+});
+
+test('Ticketseite: Stand zum Vorverkauf zuerst, Offenes fehlt', () => {
+  const html = page('/tickets/');
+  const main = text(html.slice(html.indexOf('<main')));
+  assert.ok(main.includes(`Tickets ${nextEdition.year}`));
+  const labels = [...html.matchAll(/<dt[^>]*>([^<]*)</g)].map(m => m[1]);
+  assert.equal(labels.includes('Einlass'), nextEdition.doors !== null);
+  if (nextEdition.ticketStatus === 'soon') assert.ok(main.indexOf('Der Vorverkauf startet') < main.indexOf('Abendkasse'));
+  if (nextEdition.pricePresale === null) assert.ok(!labels.includes('Preis im Vorverkauf'));
+  if (nextEdition.priceDoor === null) assert.ok(!labels.includes('Preis an der Abendkasse'));
+  assertNowhere(['Ticketportal wird hier eingebettet']);
+});
+
+test('Vorschaubild für geteilte Links: 1200 × 630, höchstens 300 KB', async () => {
+  for (const p of pages) {
+    const url = p.html.match(/<meta property="og:image" content="https:\/\/parachutefestival\.de([^"]*)"/)?.[1];
+    assert.ok(url, p.path);
+    const file = join(dist, url);
+    assert.ok(existsSync(file), `${p.path}: ${url} fehlt`);
+    const { width, height } = await sharp(file).metadata();
+    assert.deepEqual([width, height], [1200, 630], url);
+    assert.ok(statSync(file).size <= 300 * 1024, url);
+  }
 });

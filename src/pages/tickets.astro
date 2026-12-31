@@ -1,124 +1,224 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import DaysLeft from '@/components/home/DaysLeft.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
+import FactList from '@/components/ui/FactList.astro';
+import Picture from '@/components/ui/Picture.astro';
 import siteData from '@/data/site.json';
 import { nextEdition } from '@/lib/edition';
-import { ticketCta } from '@/lib/season';
+import { formatEuro, ticketCta } from '@/lib/season';
 
-const cta = ticketCta(nextEdition.ticketStatus);
+const { ticketStatus, ticketsUrl, presaleStart, doors, pricePresale, priceDoor } = nextEdition;
+const cta = ticketCta(ticketStatus);
+const soldout = ticketStatus === 'soldout';
+const shopUrl = ticketStatus === 'open' ? ticketsUrl : null;
+
+const facts = [
+  { label: 'Datum', value: nextEdition.dateDisplay },
+  { label: 'Einlass', value: doors },
+  { label: 'Ort', value: nextEdition.location },
+  { label: 'Vorverkauf ab', value: ticketStatus === 'soon' ? presaleStart : null },
+  { label: 'Preis im Vorverkauf', value: soldout ? null : formatEuro(pricePresale) },
+  { label: 'Preis an der Abendkasse', value: soldout ? null : formatEuro(priceDoor) },
+  { label: 'Alter', value: 'ohne Altersbeschränkung' },
+  { label: 'Camping', value: 'nein, Tagesfestival' },
+];
 ---
 
 <PageLayout
-  title="Tickets"
-  description="Alles zu Tickets für das Parachute Festival Lindern: Vorverkauf über Eventfrog und Abendkasse. Non-profit, ehrlicher Rock in Lindern (Oldenburg)."
+  title={`Tickets ${nextEdition.year}`}
+  description={`Tickets für das Parachute Festival Lindern am ${nextEdition.dateDisplay}: Vorverkauf über Eventfrog und Abendkasse. Datum, Ort und alle Infos auf einen Blick.`}
 >
-  <!-- Page Header -->
-  <section
-    class="py-12 md:py-20 text-center relative overflow-hidden"
-    style="background: var(--color-bg-section); border-bottom: 1px solid var(--color-border);"
-  >
-    <!-- Glow -->
-    <div
-      class="absolute inset-0 pointer-events-none"
-      style="background: radial-gradient(ellipse at 50% 100%, var(--color-glow) 0%, transparent 60%);"
-      aria-hidden="true"
-    ></div>
+  <section class="head on-magenta">
+    <div class="container head-grid">
+      <div>
+        <h1>Tickets {nextEdition.year}</h1>
+        <p class="note">{cta.note}</p>
+        {shopUrl ? (
+          <a href={shopUrl} target="_blank" rel="noopener noreferrer" class="btn btn-black text-xl">Tickets bei Eventfrog</a>
+        ) : (
+          <a href={siteData.social.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-black text-xl">Auf Instagram folgen</a>
+        )}
+        <p class="days"><DaysLeft date={nextEdition.date} /></p>
+      </div>
 
-    <div class="container relative z-10">
-      <p class="eyebrow mb-4">Dabei sein</p>
-      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white mb-12">Tickets</h1>
-
-        <p class="font-heading text-5xl md:text-7xl text-white leading-none">
-          <DaysLeft date={nextEdition.date} />
-        </p>
-        <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
-        <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
-        <p class="mt-6 max-w-xl mx-auto" style="color: var(--color-text-muted);">{cta.note}</p>
+      <div class="ticket">
+        <h2>Auf einen Blick</h2>
+        <FactList rows={facts} />
+      </div>
     </div>
   </section>
 
-  <!-- Info Section -->
-  <section class="section">
-    <div class="container max-w-3xl">
-      <SectionHeading
-        title="So kommst du rein"
-        subtitle="Online ist günstiger – und sicherer."
-        variant="raw"
-      />
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        <!-- Online VVK -->
-        <div class="card p-8 flex flex-col" style="border-color: var(--color-primary);">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">🎟️</span>
-            <span class="badge-primary">Empfohlen</span>
-          </div>
-          <h3 class="font-heading text-3xl text-white mb-3">Online Vorverkauf</h3>
-          <p class="text-base leading-relaxed flex-1" style="color: var(--color-text-muted);">
-            Günstiger als an der Abendkasse und du bist auf der sicheren Seite. Unsere Tickets
-            gibt es über das Onlineportal <span class="text-white font-semibold">Eventfrog</span>.
-            Es gelten die AGBs der Plattform sowie die
-            <a href="/agb/" class="text-primary-text hover:underline">AGBs unserer Veranstaltung</a>.
+  {!soldout && (
+    <section class="ways container">
+      <div class="ways-text">
+        <div data-reveal>
+          <h2>Vorverkauf</h2>
+          <p>
+            Online ist günstiger als an der Abendkasse, und du hast dein Ticket sicher. Unsere Tickets
+            gibt es über das Onlineportal <strong>Eventfrog</strong>.
           </p>
         </div>
-
-        <!-- Abendkasse -->
-        <div class="card p-8 flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">🚪</span>
-            <span class="badge-secondary">Begrenzt</span>
-          </div>
-          <h3 class="font-heading text-3xl text-white mb-3">Abendkasse</h3>
-          <p class="text-base leading-relaxed flex-1" style="color: var(--color-text-muted);">
-            Tickets an der Abendkasse sind <span class="text-white font-semibold">teurer</span> als
-            im Vorverkauf – und nur solange der Vorrat reicht. Wenn ihr sicher dabei sein wollt,
-            holt euch lieber ein Online-Ticket!
+        <div data-reveal>
+          <h2>Abendkasse</h2>
+          <p>
+            Tickets an der Abendkasse sind teurer und nur zu haben, solange der Vorrat reicht. Wer sicher
+            dabei sein will, holt sich ein Online-Ticket.
           </p>
         </div>
+        <p class="terms">
+          Mit dem Kauf eines Tickets stimmst du unseren{' '}
+          <a href="/agb/" class="text-link-inline">AGB</a> und dem{' '}
+          <a href="/jugendschutz/" class="text-link-inline">Jugendschutzkonzept</a> zu. Beim Onlinekauf gelten
+          zusätzlich die AGB von Eventfrog.
+        </p>
       </div>
-
-      <!-- Eventfrog Embed Placeholder -->
-      <div
-        class="rounded-sm overflow-hidden"
-        style="border: 2px dashed var(--color-border);"
-      >
-        <div
-          class="flex flex-col items-center justify-center text-center py-20 px-8"
-          style="background: var(--color-bg-card);"
-        >
-          <div class="text-5xl mb-6">🎸</div>
-          <h3 class="font-heading text-4xl text-white mb-4">VVK startet später</h3>
-          <p class="text-base max-w-md leading-relaxed mb-6" style="color: var(--color-text-muted);">
-            {cta.note}
-          </p>
-          <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={siteData.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline text-base px-6 py-3"
-            >
-              Instagram folgen
-            </a>
-            <a
-              href={siteData.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-ghost text-base px-6 py-3"
-            >
-              Facebook folgen
-            </a>
-          </div>
-        </div>
+      <div class="ways-photo" data-reveal>
+        <Picture
+          src="/images/gallery/2023/1.jpg"
+          alt="Sänger im pinken Bühnennebel, Parachute Festival 2023"
+          widths={[640, 1280]}
+          sizes="(min-width: 1024px) 600px, 100vw"
+        />
       </div>
+    </section>
+  )}
 
-      <!-- Hinweis -->
-      <p class="text-sm text-center mt-6" style="color: var(--color-text-muted);">
-        Durch den Kauf eines Tickets stimmst du unseren
-        <a href="/agb/" class="text-primary-text hover:underline">AGB</a> und dem
-        <a href="/jugendschutz/" class="text-primary-text hover:underline">Jugendschutzkonzept</a> zu.
-      </p>
+  <section class="more">
+    <div class="container more-links">
+      <h2>Noch Fragen?</h2>
+      <a href="/faq/" class="text-link">Häufige Fragen</a>
+      <a href="/anreise/" class="text-link">Anreise und Parken</a>
+      <a href="/kontakt/" class="text-link">Schreib uns</a>
     </div>
   </section>
 </PageLayout>
+
+<style>
+  .head {
+    padding-block: 2.5rem 3.5rem;
+    background: var(--color-primary) url('/images/halftone.svg') no-repeat right top / 150px;
+  }
+  .head-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  h1 {
+    font-size: clamp(3.75rem, 17vw, 6.5rem);
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+  .note {
+    margin: 1rem 0 1.5rem;
+    max-width: 34ch;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .days {
+    margin-top: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+
+  /* Eintrittskarte: links und rechts gelocht wie von der Rolle gerissen */
+  .ticket {
+    padding: 2rem 2.25rem;
+    background: var(--color-secondary);
+    color: var(--color-black);
+    --hole: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) 0 0 / 51% 24px repeat-y,
+      radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) 100% 0 / 51% 24px repeat-y;
+    -webkit-mask: var(--hole);
+    mask: var(--hole);
+  }
+  .ticket h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: inherit;
+  }
+
+  .ways {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 5rem;
+  }
+  .ways-text {
+    display: grid;
+    align-content: center;
+    gap: 2.5rem;
+  }
+  .ways h2,
+  .more h2 {
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    line-height: 0.95;
+  }
+  .ways-text p {
+    margin-top: 0.875rem;
+    max-width: 52ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .ways-text .terms {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+  .ways-photo :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .more {
+    padding-block: 3.5rem;
+    background: var(--color-dark);
+  }
+  .more-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+  }
+  .more h2 {
+    flex-basis: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .ticket :global(.facts) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .head {
+      padding-block: 5rem 6rem;
+      background-size: 520px;
+    }
+    .head-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    h1 {
+      font-size: clamp(5.5rem, 8vw, 7rem);
+    }
+    .ticket {
+      padding: 2.75rem 3rem;
+    }
+    .ways {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding-block: 7rem;
+    }
+    .ways-photo :global(img) {
+      height: 100%;
+      aspect-ratio: 5 / 6;
+      max-height: 640px;
+    }
+    .more h2 {
+      flex-basis: auto;
+      margin-right: auto;
+    }
+  }
+</style>

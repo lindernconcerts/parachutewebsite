@@ -93,6 +93,8 @@ Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss au
 
 **Logo:** Zwei Dateien ersetzen: `src/assets/images/logo.png` (Kopfzeile, Startseite, Fußzeile, ohne Rand zugeschnitten) und `public/images/Logo.png` (Google). App-Symbole: `public/images/icon-192.png` und `icon-512.png`.
 
+**Vorschaubild für geteilte Links** (WhatsApp, Instagram, Facebook): jedes Jahr neu als `public/images/og-{jahr}.jpg`, genau 1200 × 630 Pixel, höchstens 300 KB, mit Name, Datum und Ort. Das Jahr kommt aus `nextEdition.year`. Fehlt die Datei, schlägt `tests/site.test.mjs` an.
+
 **Favicon:** `public/favicon.svg` ist das primäre Icon (Vektorformat, vom Browser bevorzugt). Zusätzlich `public/favicon.ico` als Fallback für ältere Browser ersetzen. Beide müssen gleich aussehen.
 
 **Placeholder-Bilder ersetzen** – falls ein neues CI auch neue Platzhaltergrafiken braucht:
