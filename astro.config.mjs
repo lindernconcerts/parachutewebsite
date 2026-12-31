@@ -7,6 +7,9 @@ export default defineConfig({
   site: 'https://parachutefestival.de',
   integrations: [
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    sitemap({
+      // Diese Seiten stehen auf noindex
+      filter: page => !/\/(agb|datenschutz|impressum|jugendschutz)\/$/.test(page),
+    }),
   ],
 });

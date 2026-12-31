@@ -93,7 +93,7 @@
     "id": "faq-alter",
     "category": "Jugendschutz & Awareness",
     "question": "Ab welchem Alter ist das Festival?",
-    "answer": "Das Festival ist ohne Altersbeschränkung zugänglich. Beim Einlass wird per Eintrittsband unterschieden: Unter-18-Jährige erhalten ein abgeschnittenes Band, Volljährige ein intaktes – so ist auf einen Blick erkennbar, wer welche Angebote nutzen darf. Für Alkohol gilt: Bier, Wein und Sekt ab 16 Jahren, Spirituosen und Tabak ausschließlich ab 18 Jahren. Alle Details findest du in unserem <a href=\"/jugendschutz\" class=\"text-primary-text underline\">Jugendschutzkonzept</a>."
+    "answer": "Das Festival ist ohne Altersbeschränkung zugänglich. Beim Einlass wird per Eintrittsband unterschieden: Unter-18-Jährige erhalten ein abgeschnittenes Band, Volljährige ein intaktes – so ist auf einen Blick erkennbar, wer welche Angebote nutzen darf. Für Alkohol gilt: Bier, Wein und Sekt ab 16 Jahren, Spirituosen und Tabak ausschließlich ab 18 Jahren. Alle Details findest du in unserem <a href=\"/jugendschutz/\" class=\"text-primary-text underline\">Jugendschutzkonzept</a>."
   },
   {
     "id": "faq-barrierefrei",
@@ -105,12 +105,12 @@
     "id": "faq-awareness",
     "category": "Jugendschutz & Awareness",
     "question": "Was tut ihr für ein sicheres Festival?",
-    "answer": "Awareness ist uns ein echtes Herzensanliegen – kein Pflichtprogramm. Unser Awareness-Team ist auf dem Gelände unterwegs und erkennbar an Umhängepässen. Weitere Anlaufstellen sind der Eingang, die Theke und die Zugangskontrolle. Mehr dazu in unserem <a href=\"/awareness\" class=\"text-primary-text underline\">Awarenesskonzept</a>."
+    "answer": "Awareness ist uns ein echtes Herzensanliegen – kein Pflichtprogramm. Unser Awareness-Team ist auf dem Gelände unterwegs und erkennbar an Umhängepässen. Weitere Anlaufstellen sind der Eingang, die Theke und die Zugangskontrolle. Mehr dazu in unserem <a href=\"/awareness/\" class=\"text-primary-text underline\">Awarenesskonzept</a>."
   },
   {
     "id": "faq-unwohl",
     "category": "Jugendschutz & Awareness",
     "question": "An wen wende ich mich, wenn ich mich unwohl fühle?",
-    "answer": "Sprich einfach jemanden mit Umhängepass an – das ist unser Awareness-Team. Du kannst dich auch am Eingang, an der Theke oder bei der Zugangskontrolle melden. Kein Anliegen ist zu klein, niemand muss sich erklären. Wir sind da. Alle Details: <a href=\"/awareness\" class=\"text-primary-text underline\">Awarenesskonzept</a>."
+    "answer": "Sprich einfach jemanden mit Umhängepass an – das ist unser Awareness-Team. Du kannst dich auch am Eingang, an der Theke oder bei der Zugangskontrolle melden. Kein Anliegen ist zu klein, niemand muss sich erklären. Wir sind da. Alle Details: <a href=\"/awareness/\" class=\"text-primary-text underline\">Awarenesskonzept</a>."
   }
 ]

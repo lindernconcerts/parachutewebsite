@@ -285,7 +285,6 @@ public/                  Statische Dateien (werden 1:1 deployed)
 ├── _headers             Cloudflare Security- & Cache-Header
 ├── _redirects           URL-Weiterleitungen
 ├── robots.txt           Crawler-Regeln (inkl. AI-Crawler)
-├── sitemap.xml          Seitenübersicht für Suchmaschinen
 ├── manifest.json        Web App Manifest
 ├── llms.txt             KI-Suchoptimierung (kompakt)
 ├── llms-full.txt        Erweiterte KI-Informationen (vollständig)

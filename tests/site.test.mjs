@@ -104,3 +104,52 @@ test('Bilder: Maße gesetzt, vorhanden, höchstens 250 KB', () => {
     }
   }
 });
+
+test('jede Seite hat genau eine H1 und einen eigenen Titel', () => {
+  const titles = new Map();
+  for (const p of pages) {
+    assert.equal([...p.html.matchAll(/<h1\b/g)].length, 1, `${p.path}: H1`);
+    const title = p.html.match(/<title>([^<]*)/)[1];
+    assert.ok(title.includes('Parachute Festival Lindern'), `${p.path}: ${title}`);
+    assert.ok(!titles.has(title), `${p.path} und ${titles.get(title)}: gleicher Titel`);
+    titles.set(title, p.path);
+  }
+});
+
+test('interne Links: enden auf / und führen irgendwohin', () => {
+  for (const p of pages) {
+    for (const [, href] of p.html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/g)) {
+      const [path, anchor] = href.split('#');
+      assert.ok(path.endsWith('/'), `${p.path}: ${href}`);
+      const target = pages.find(x => x.path === path);
+      assert.ok(target, `${p.path}: ${href} gibt es nicht`);
+      if (anchor) assert.ok(target.html.includes(`id="${anchor}"`), `${p.path}: ${href} ohne Ziel`);
+    }
+  }
+});
+
+test('404, Sitemap und robots.txt', () => {
+  assert.ok(existsSync(join(dist, '404.html')));
+  assert.ok(!existsSync(join(dist, 'sitemap.xml')));
+  const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+  for (const path of ['agb', 'datenschutz', 'impressum', 'jugendschutz', '404']) {
+    assert.ok(!sitemap.includes(`/${path}/`), `Sitemap enthält ${path}`);
+  }
+  assert.ok(sitemap.includes('https://parachutefestival.de/tickets/'));
+  const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+  assert.ok(!robots.includes('Disallow'));
+  assert.ok(robots.includes('ai-train=yes'));
+});
+
+test('Weiterleitungen führen auf bestehende Seiten', () => {
+  const rules = readFileSync(join(dist, '_redirects'), 'utf8').split(/\r?\n/).filter(l => l.trim() && !l.startsWith('#')).map(l => l.trim().split(/\s+/));
+  for (const [from, to, code] of rules) {
+    assert.equal(code, '301', from);
+    assert.ok(existsSync(join(dist, to)), `${from} führt auf ${to}, das es nicht gibt`);
+    assert.ok(!pages.some(p => p.path === from), `${from} verdeckt eine Seite`);
+  }
+  const map = Object.fromEntries(rules);
+  assert.equal(map['/unsere-partner'], '/partner/');
+  assert.equal(map['/tickets.html'], '/tickets/');
+  assert.equal(map['/sitemap.xml'], '/sitemap-index.xml');
+});

@@ -1,0 +1,18 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex={true}>
+  <section class="container max-w-4xl py-24 md:py-36">
+    <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Hier spielt keine Band.</h1>
+    <p class="mt-6 text-lg max-w-[60ch]" style="color: var(--color-text-muted);">
+      Diese Seite gibt es nicht oder nicht mehr. Hier geht es weiter:
+    </p>
+    <ul class="mt-8 flex flex-wrap gap-4">
+      <li><a href="/" class="btn-primary">Startseite</a></li>
+      <li><a href="/tickets/" class="btn-outline">Tickets</a></li>
+      <li><a href="/historie/" class="btn-outline">Historie</a></li>
+      <li><a href="/kontakt/" class="btn-outline">Kontakt</a></li>
+    </ul>
+  </section>
+</PageLayout>

@@ -73,8 +73,8 @@ const lineup2026 = lineup2026Raw.map(band => ({
 ---
 
 <PageLayout
-  title="Parachute Festival"
-  description="Kein Kommerz, kein Schnickschnack – das Parachute Festival Lindern. Ehrlicher Rock, ehrenamtlich organisiert, von der Community getragen. Am 24. April 2027 in Lindern (Oldenburg)."
+  title={`Parachute Festival Lindern: Rockfestival am ${nextEdition.dateDisplay}`}
+  description={`Rock und Punk unterm Fallschirm am ${nextEdition.dateDisplay} in Lindern, Landkreis Cloppenburg. Ehrenamtliches Festival im Oldenburger Münsterland, non-profit seit 2000.`}
   jsonLd={event}
 >
   <!-- Hero -->
@@ -271,7 +271,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
       </div>
 
       <div class="text-center mt-10">
-        <a href="/band-library" class="btn-outline">
+        <a href="/band-library/" class="btn-outline">
           Alle Bands in der Band Library
         </a>
       </div>
@@ -297,7 +297,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
         {cta.note}
       </p>
       <a
-        href="/tickets"
+        href="/tickets/"
         class="btn bg-black text-white text-xl px-12 py-5"
       >
         {cta.label}

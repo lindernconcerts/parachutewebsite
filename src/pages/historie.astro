@@ -61,7 +61,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
         <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
         <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
         <div class="mt-10">
-          <a href="/tickets" class="btn-primary">{cta.label}</a>
+          <a href="/tickets/" class="btn-primary">{cta.label}</a>
         </div>
       </div>
     </section>
@@ -235,7 +235,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
     <div class="container text-center">
       <p class="font-heading text-5xl text-white mb-2">Teil der Geschichte werden?</p>
       <p class="mb-8" style="color: var(--color-text-muted);">Dann sei am {nextEdition.dateDisplay} dabei!</p>
-      <a href="/tickets" class="btn-primary">{cta.label}</a>
+      <a href="/tickets/" class="btn-primary">{cta.label}</a>
     </div>
   </section>
 </PageLayout>

@@ -2,7 +2,7 @@
 
 ## Überblick
 
-Das Parachute Festival Lindern ist ein ehrenamtlich organisiertes, non-profit Rockfestival in Lindern (Oldenburg), Deutschland. Es findet seit dem Jahr 2000 jährlich statt und war bis 2018 unter dem Namen "Osterrock Festival" bekannt. Seit 2019 läuft es unter dem Namen "Parachute Festival".
+Das Parachute Festival Lindern ist ein ehrenamtlich organisiertes, non-profit Rock- und Punkfestival in Lindern (Oldenburg), Landkreis Cloppenburg, Oldenburger Münsterland, Niedersachsen. Es gibt das Festival seit dem Jahr 2000. 2020 und 2021 fiel es wegen Corona aus. Es war bis 2018 unter dem Namen "Osterrock Festival" bekannt. Seit 2019 läuft es unter dem Namen "Parachute Festival".
 
 **Veranstalter:**
 - Teestube Lindern e.V.
@@ -19,7 +19,8 @@ Das Parachute Festival Lindern ist ein ehrenamtlich organisiertes, non-profit Ro
 
 - Datum: 24. April 2027
 - Ort: Schützenplatz, Lindern (Oldenburg)
-- Tickets: Vorverkauf über Eventfrog (günstiger als Abendkasse)
+- Tickets: Vorverkauf über Eventfrog, Start noch offen. Dazu Abendkasse, solange der Vorrat reicht. Der Vorverkauf ist günstiger.
+- Lineup: noch nicht bekannt
 
 ---
 
@@ -36,7 +37,7 @@ Das Parachute Festival Lindern ist ein ehrenamtlich organisiertes, non-profit Ro
 Das Festival startete im Jahr 2000 in einem Hinterhof, zog dann in eine Reithalle und schließlich auf den Schützenplatz. Bekannte Acts: Ohrbooten (2013), Egotronic (2014), Neonschwarz (2015), The Picturebooks (2011), Antillectual (2013), Tim Vantol (2012).
 
 **Parachute-Ära (2019–heute):**
-2020 und 2021 wurden wegen COVID-19 abgesagt. 2022 Comeback. 2026 mit Rogers als erstem überregional bekanntem Headliner.
+2020 und 2021 wurden wegen COVID-19 abgesagt. 2022 Comeback. 2026 mit Rogers als Headliner.
 
 **Namensgeber:** Ein Lastenfallschirm, der jährlich über das Festivalgelände gespannt wird.
 
@@ -81,7 +82,7 @@ Kooperationen: Krombacher, Jägermeister, Papa Fuego, Getränkehof Möller, Part
 - Strukturierte Daten: JSON-LD (MusicEvent, Organization, FAQPage, ItemList)
 - Kein Tracking, keine eigenen Cookies, keine Werbung
 - Kontaktformular via Web3Forms
-- Letzte technische Aktualisierung: Mai 2026
+- Letzte technische Aktualisierung: Dezember 2026
 
 ---
 
