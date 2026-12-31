@@ -215,3 +215,7 @@ test('Historie: je Jahrgang mit bekannten Bands eine Seite', () => {
   assert.ok(text(overview).includes('Wer hat noch ein Plakat von damals?'));
   assert.ok(text(overview).includes('Uns fehlen 2000, 2001, 2005, 2006, 2007, 2008 und 2009.') || years.length > 20);
 });
+
+test('Schriften liegen auf der eigenen Seite, Rechtstexte sagen nichts anderes', () => {
+  assertNowhere(['Google Fonts', 'fonts.googleapis', 'fonts.gstatic'], p => p.html);
+});
