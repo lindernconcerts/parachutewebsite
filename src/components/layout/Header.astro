@@ -5,220 +5,215 @@ import { ticketCta } from '@/lib/season';
 const cta = ticketCta(nextEdition.ticketStatus);
 
 const navLinks = [
-  { href: '/',             label: 'Start' },
-  { href: '/ueber-uns',   label: 'Über uns' },
-  { href: '/tickets',     label: 'Tickets' },
-  { href: '/anreise',     label: 'Anreise' },
-  { href: '/historie',    label: 'Historie' },
-  { href: '/band-library', label: 'Band Library' },
-  { href: '/galerie',     label: 'Galerie' },
-  { href: '/faq',         label: 'FAQ' },
-  { href: '/partner',     label: 'Partner' },
+  { href: '/',              label: 'Start' },
+  { href: '/ueber-uns/',    label: 'Über uns' },
+  { href: '/tickets/',      label: 'Tickets' },
+  { href: '/anreise/',      label: 'Anreise' },
+  { href: '/historie/',     label: 'Historie' },
+  { href: '/band-library/', label: 'Band Library' },
+  { href: '/galerie/',      label: 'Galerie' },
+  { href: '/faq/',          label: 'FAQ' },
+  { href: '/partner/',      label: 'Partner' },
 ];
 
 const currentPath = Astro.url.pathname;
+const isActive = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
-<!-- Announcement Bar: Save the Date -->
-<div
-  id="announcement-bar"
-  class="fixed top-0 left-0 right-0 z-50"
-  style="background: var(--color-secondary); color: #000;"
->
-  <div class="container flex items-center justify-center gap-3 py-2 text-center">
-    <span class="text-sm font-body font-bold tracking-wide">
-      🤘 <span class="hidden sm:inline">Save the Date —</span>
-      Parachute Festival {nextEdition.year} · {nextEdition.dateDisplay}
-      <span class="hidden md:inline">· Vorbereitungen laufen!</span>
-    </span>
-    <a
-      href="/tickets"
-      class="announcement-link text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-sm transition-colors shrink-0"
-    >
-      Mehr erfahren
+<!-- Leiste und Navigation kleben gemeinsam oben, deshalb braucht nichts eine feste Höhe -->
+<div class="site-header">
+  <div id="announcement-bar" class="announcement">
+    <a href="/tickets/" class="announcement-text">
+      <span class="hidden sm:inline">Save the Date: Parachute Festival am&nbsp;</span>
+      <span>{nextEdition.dateDisplay} · Lindern</span>
     </a>
-    <button
-      id="close-announcement"
-      class="absolute right-2 top-1/2 -translate-y-1/2 p-2 opacity-60 hover:opacity-100 transition-opacity"
-      aria-label="Schließen"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <button id="close-announcement" class="announcement-close" aria-label="Hinweis schließen">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
       </svg>
     </button>
   </div>
-</div>
+  <script is:inline>
+    // Vor dem ersten Zeichnen, damit nichts springt
+    try {
+      if (sessionStorage.getItem('announcementClosed')) document.getElementById('announcement-bar').hidden = true;
+    } catch {}
+  </script>
 
-<header
-  id="main-header"
-  class="fixed left-0 right-0 z-40 transition-all duration-300"
-  style="background: transparent; top: 36px;"
->
-  <div class="container flex items-center justify-between h-16 md:h-20">
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 shrink-0">
-      <img
-        src="/images/Logo.png"
-        alt="Parachute Festival"
-        class="h-10 md:h-12 w-auto object-contain"
-      />
-    </a>
+  <header class="main-header">
+    <div class="container flex items-center justify-between h-16 md:h-20">
+      <a href="/" class="flex items-center gap-3 shrink-0">
+        <img src="/images/Logo.png" alt="Parachute Festival, zur Startseite" class="h-12 md:h-14 w-auto object-contain" />
+      </a>
 
-    <!-- Desktop Nav -->
-    <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
-      {navLinks.map(({ href, label }) => {
-        const isActive = currentPath === href || (href !== '/' && currentPath.startsWith(href));
-        return (
-          <a
-            href={href}
-            class={`px-3 py-2 text-sm font-body font-semibold uppercase tracking-widest transition-colors duration-200 rounded-sm ${
-              isActive
-                ? 'text-primary'
-                : 'text-white/80 hover:text-primary'
-            }`}
-          >
-            {label}
-          </a>
-        );
-      })}
-    </nav>
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
+        {navLinks.map(({ href, label }) => (
+          <a href={href} class="nav-link" aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
 
-    <!-- Tickets CTA (Desktop) -->
-    <a href="/tickets" class="hidden lg:inline-flex btn-primary text-base px-6 py-2">
-      Tickets
-    </a>
-
-    <!-- Hamburger (Mobile) -->
-    <button
-      id="menu-toggle"
-      class="lg:hidden p-2 text-white"
-      aria-label="Menü öffnen"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-      <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div
-    id="mobile-menu"
-    class="lg:hidden overflow-hidden"
-    style="background: var(--color-dark); border-top: 1px solid var(--color-border); max-height: 0; opacity: 0; transition: max-height 0.3s ease, opacity 0.2s ease;"
-    aria-hidden="true"
-  >
-    <nav class="container py-4 flex flex-col gap-1" aria-label="Mobile Navigation">
-      {navLinks.map(({ href, label }) => {
-        const isActive = currentPath === href || (href !== '/' && currentPath.startsWith(href));
-        return (
-          <a
-            href={href}
-            class={`px-4 py-3 font-body font-semibold uppercase tracking-widest text-sm transition-colors rounded-sm ${
-              isActive ? 'text-primary bg-primary/10' : 'text-white/80 hover:text-primary'
-            }`}
-          >
-            {label}
-          </a>
-        );
-      })}
-      <a href="/tickets" class="btn-primary mt-3 text-center">
+      <a href="/tickets/" class="hidden xl:inline-flex btn-primary text-base px-6 py-2 whitespace-nowrap">
         {cta.label}
       </a>
-    </nav>
-  </div>
-</header>
+
+      <button
+        id="menu-toggle"
+        class="lg:hidden w-12 h-12 -mr-2 flex items-center justify-center text-white"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu lg:hidden" inert>
+      <nav class="container py-4 flex flex-col gap-1" aria-label="Mobile Navigation">
+        {navLinks.map(({ href, label }) => (
+          <a href={href} class="nav-link nav-link-mobile" aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+        ))}
+        <a href="/tickets/" class="btn-primary mt-3">{cta.label}</a>
+      </nav>
+    </div>
+  </header>
+</div>
 
 <script>
-  const header           = document.getElementById('main-header')!;
-  const announcementBar  = document.getElementById('announcement-bar')!;
-  const closeBtn         = document.getElementById('close-announcement')!;
-  const toggle           = document.getElementById('menu-toggle') as HTMLButtonElement;
-  const mobileMenu       = document.getElementById('mobile-menu')!;
-  const iconOpen         = document.getElementById('icon-open')!;
-  const iconClose        = document.getElementById('icon-close')!;
+  const bar       = document.getElementById('announcement-bar')!;
+  const closeBtn  = document.getElementById('close-announcement')!;
+  const toggle    = document.getElementById('menu-toggle') as HTMLButtonElement;
+  const menu      = document.getElementById('mobile-menu')!;
+  const iconOpen  = document.getElementById('icon-open')!;
+  const iconClose = document.getElementById('icon-close')!;
 
-  // Announcement bar height helper
-  function barHeight() {
-    return announcementBar.style.display === 'none' ? 0 : announcementBar.offsetHeight;
-  }
-
-  // Scroll: dark bg after scrolling past bar + 40px
-  window.addEventListener('scroll', () => {
-    const threshold = barHeight() + 40;
-    if (window.scrollY > threshold) {
-      header.style.background = 'var(--color-dark)';
-      header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.5)';
-    } else {
-      header.style.background = 'transparent';
-      header.style.boxShadow = 'none';
-    }
-  }, { passive: true });
-
-  // Close announcement bar
   closeBtn.addEventListener('click', () => {
-    announcementBar.style.display = 'none';
-    header.style.top = '0';
+    bar.hidden = true;
     sessionStorage.setItem('announcementClosed', '1');
   });
 
-  // Restore closed state from sessionStorage
-  if (sessionStorage.getItem('announcementClosed')) {
-    announcementBar.style.display = 'none';
-    header.style.top = '0';
+  function setMenu(open: boolean) {
+    menu.inert = !open;
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
   }
 
-  // Mobile menu: animated open/close
-  function openMenu() {
-    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
-    mobileMenu.style.opacity = '1';
-    mobileMenu.setAttribute('aria-hidden', 'false');
-    iconOpen.classList.add('hidden');
-    iconClose.classList.remove('hidden');
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', 'Menü schließen');
-    mobileMenu.querySelector<HTMLAnchorElement>('a')?.focus();
-  }
-
-  function closeMenu() {
-    mobileMenu.style.maxHeight = '0';
-    mobileMenu.style.opacity = '0';
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    iconOpen.classList.remove('hidden');
-    iconClose.classList.add('hidden');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Menü öffnen');
-  }
-
-  toggle.addEventListener('click', () => {
-    toggle.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+  toggle.addEventListener('click', () => setMenu(menu.inert));
+  menu.addEventListener('click', e => {
+    if ((e.target as HTMLElement).closest('a')) setMenu(false);
   });
-
-  // Close when a nav link is clicked
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => closeMenu());
+  document.addEventListener('click', e => {
+    if (!menu.inert && !(e.target as HTMLElement).closest('.site-header')) setMenu(false);
   });
-
-  // Close on Escape and return focus to toggle
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.inert) {
+      setMenu(false);
       toggle.focus();
     }
   });
 </script>
 
 <style>
-  .announcement-link {
-    background: rgba(0, 0, 0, 0.15);
-    color: #000;
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  .announcement-link:hover,
-  .announcement-link:focus-visible {
-    background: rgba(0, 0, 0, 0.3);
+
+  .announcement {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background: var(--color-secondary);
+    color: var(--color-black);
+  }
+  .announcement[hidden] {
+    display: none;
+  }
+  .announcement-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    /* links und rechts gleich viel Platz, damit der Text mittig bleibt und nie unter das X läuft */
+    margin-inline: 48px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .announcement-text:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .announcement-close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .announcement a:focus-visible,
+  .announcement button:focus-visible {
+    outline-color: var(--color-black);
+    outline-offset: -4px;
+  }
+
+  .main-header {
+    position: relative;
+    background: var(--color-black);
+  }
+
+  .nav-link {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-white);
+  }
+  .nav-link[aria-current] {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+  .nav-link-mobile {
+    padding: 0.75rem 0;
+    font-size: 1rem;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-dark);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s;
+  }
+  .mobile-menu[inert] {
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out), visibility 0s 150ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu[inert] {
+      transform: none;
+    }
   }
 </style>

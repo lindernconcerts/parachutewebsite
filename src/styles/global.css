@@ -3,8 +3,16 @@
 @tailwind utilities;
 
 /* --- Base --- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
+  /* Platz für die klebende Kopfzeile bei Sprungmarken */
+  scroll-padding-top: 8.5rem;
+  color-scheme: dark;
 }
 
 body {
@@ -49,19 +57,39 @@ h1, h2, h3, h4 {
 
   /* --- Buttons --- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-heading text-lg tracking-widest uppercase px-8 py-3 transition-all duration-200 rounded-sm;
+    @apply inline-flex items-center justify-center gap-2 font-heading text-lg tracking-widest uppercase px-8 py-3 rounded-sm;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease, filter 160ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
   .btn-primary {
-    @apply btn bg-primary text-white hover:brightness-110 hover:shadow-[0_0_20px_var(--color-glow)];
+    @apply btn bg-primary text-white;
   }
   .btn-secondary {
-    @apply btn bg-secondary text-black hover:brightness-110;
+    @apply btn bg-secondary text-black;
   }
   .btn-outline {
-    @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-white;
+    @apply btn border-2 border-white text-white;
   }
   .btn-ghost {
-    @apply btn border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-primary hover:text-primary;
+    @apply btn border border-[var(--color-field-border)] text-white;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      filter: brightness(1.12);
+    }
+    .btn-outline:hover,
+    .btn-ghost:hover {
+      background: var(--color-white);
+      border-color: var(--color-white);
+      color: var(--color-black);
+    }
   }
 
   /* --- Card --- */
@@ -69,12 +97,16 @@ h1, h2, h3, h4 {
     background: var(--color-bg-card);
     border: 1px solid var(--color-border);
     border-radius: 4px;
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
   }
-  .card:hover {
-    border-color: var(--color-primary);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 32px var(--color-glow);
+  /* Nur was sich anklicken lässt, reagiert */
+  a.card {
+    transition: transform 200ms var(--ease-out), border-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a.card:hover {
+      border-color: var(--color-white);
+      transform: translateY(-3px);
+    }
   }
 
   /* --- Badge --- */
@@ -107,17 +139,6 @@ h1, h2, h3, h4 {
 .animate-fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
 .animate-fade-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
 
-@keyframes digitFlip {
-  0%   { transform: translateY(0);    opacity: 1; }
-  40%  { transform: translateY(-10px); opacity: 0; }
-  60%  { transform: translateY(10px);  opacity: 0; }
-  100% { transform: translateY(0);    opacity: 1; }
-}
-
-.digit-flip {
-  animation: digitFlip 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 @keyframes scrollPulse {
   0%, 100% { transform: translateY(0);   opacity: 0.4; }
   50%       { transform: translateY(7px); opacity: 1; }
@@ -128,7 +149,6 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .digit-flip,
   .animate-scroll-indicator,
   .animate-fade-up,
   .animate-fade-up-delay-1,

@@ -19,6 +19,7 @@
   --color-text:        var(--color-white);
   --color-text-muted:  #cac5ca;
   --color-border:      #3a343a;
+  --color-field-border: #8a828a; /* Ränder von Eingabefeldern: 3:1 auf Dunkel */
   --color-glow:        rgba(197, 19, 141, 0.35);
   --color-glow-2:      rgba(111, 194, 157, 0.25);
   --color-eyebrow:     #e854bc;
@@ -39,6 +40,9 @@
   /* --- Fonts --- */
   --font-heading: 'Bebas Neue', sans-serif;
   --font-body:    'Inter', sans-serif;
+
+  /* --- Bewegung --- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* --- Spacing --- */
   --section-py: 5rem;

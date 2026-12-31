@@ -9,16 +9,15 @@ interface Props {
   description?: string;
   ogImage?: string;
   noindex?: boolean;
-  heroFullBleed?: boolean;
+  jsonLd?: object;
 }
 
-const { heroFullBleed = false, ...rest } = Astro.props;
+const props = Astro.props;
 ---
 
-<BaseLayout {...rest}>
+<BaseLayout {...props}>
   <Header />
-  <!-- pt accounts for: announcement bar (~36px) + nav (~64px md:~80px) -->
-  <main class={heroFullBleed ? '' : 'pt-[100px] md:pt-[116px]'}>
+  <main>
     <slot />
   </main>
   <Footer />

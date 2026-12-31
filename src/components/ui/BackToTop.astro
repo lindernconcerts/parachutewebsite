@@ -1,20 +1,44 @@
-<button
-  id="back-to-top"
-  class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full btn-primary flex items-center justify-center transition-opacity duration-300"
-  style="opacity: 0; pointer-events: none;"
-  aria-label="Nach oben scrollen"
->
-  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+<button id="back-to-top" class="back-to-top" aria-label="Nach oben scrollen">
+  <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
   </svg>
 </button>
 
 <script>
   const btn = document.getElementById('back-to-top') as HTMLButtonElement;
   window.addEventListener('scroll', () => {
-    const show = window.scrollY > 600;
-    btn.style.opacity = show ? '1' : '0';
-    btn.style.pointerEvents = show ? 'auto' : 'none';
+    btn.toggleAttribute('data-visible', window.scrollY > 600);
   }, { passive: true });
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  // Sanft oder sofort entscheidet scroll-behavior in global.css
+  btn.addEventListener('click', () => window.scrollTo({ top: 0 }));
 </script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    /* weißer Rand, damit der Knopf auch auf Magenta zu sehen ist */
+    border: 2px solid var(--color-white);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, transform 160ms var(--ease-out), visibility 0s 200ms;
+  }
+  .back-to-top[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease, transform 160ms var(--ease-out), visibility 0s;
+  }
+  .back-to-top:active {
+    transform: scale(0.95);
+  }
+</style>

@@ -46,7 +46,6 @@ const sorted = [...galleryData].sort((a, b) => b.year - a.year);
                       alt={`${gallery.title} – Vorschau ${i + 1}`}
                       loading="lazy"
                       class="w-full h-full object-cover"
-                      onerror="this.parentElement.innerHTML='<span class=\'font-heading text-6xl opacity-10 text-primary\'>" + gallery.year + "</span>'"
                     />
                   </div>
                 ))}

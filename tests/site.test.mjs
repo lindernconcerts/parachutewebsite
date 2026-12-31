@@ -60,3 +60,17 @@ test('Eventdaten der Startseite behaupten nichts Offenes', () => {
   assert.equal('performer' in event, nextEdition.lineup.length > 0);
   if (nextEdition.ticketStatus === 'soon') assert.ok(!('offers' in event));
 });
+
+test('Bedienung: Menü, Formular, Galerie und Bandfilter', () => {
+  const tag = (html, id) => html.match(new RegExp(`<[^>]*\\sid="${id}"[^>]*>`))?.[0] ?? '';
+  assert.match(tag(page('/'), 'mobile-menu'), /\sinert/);
+  assertNowhere(['onerror=', 'onmouseover=', 'transition-all'], p => p.html);
+  assert.doesNotMatch(tag(page('/kontakt/'), 'contact-form'), /novalidate/);
+  assert.match(tag(page('/kontakt/'), 'cf-topic'), /<select[^>]*required/);
+  assert.match(tag(page('/kontakt/'), 'cf-status'), /role="status"/);
+  const library = page('/band-library/');
+  assert.ok(!library.includes('az-btn'));
+  assert.match(library, /<label[^>]*for="band-search-input"/);
+  assert.match(library, /<label[^>]*for="year-select"/);
+  assert.ok(text(library).includes('2020 (abgesagt)'));
+});

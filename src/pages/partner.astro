@@ -66,7 +66,7 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
           return (
             <Tag
               {...linkProps}
-              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center transition-all duration-200 ${p.url ? 'hover:border-primary' : ''}`}
+              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center`}
               style="min-height: 100px; text-decoration: none;"
             >
               {p.logo && (
@@ -103,7 +103,7 @@ const partner       = partnersData.filter(p => p.tier === 'partner');
           return (
             <Tag
               {...linkProps}
-              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center transition-all duration-200 ${p.url ? 'hover:border-primary' : ''}`}
+              class={`card p-5 flex flex-col items-center justify-center gap-3 text-center`}
               style="min-height: 100px; text-decoration: none;"
             >
               {p.logo && (

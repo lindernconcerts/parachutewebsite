@@ -74,7 +74,6 @@ const lineup2026 = lineup2026Raw.map(band => ({
 <PageLayout
   title="Parachute Festival"
   description="Kein Kommerz, kein Schnickschnack – das Parachute Festival Lindern. Ehrlicher Rock, ehrenamtlich organisiert, von der Community getragen. Am 24. April 2027 in Lindern (Oldenburg)."
-  heroFullBleed={true}
   jsonLd={event}
 >
   <!-- Hero -->
@@ -221,7 +220,6 @@ const lineup2026 = lineup2026Raw.map(band => ({
                 alt={band.name}
                 loading="lazy"
                 class="w-full h-full object-cover absolute inset-0"
-                onerror="this.parentElement.style.background='var(--gradient-card)'; this.style.display='none'"
               />
             </div>
 
@@ -258,7 +256,6 @@ const lineup2026 = lineup2026Raw.map(band => ({
                 alt={band.name}
                 loading="lazy"
                 class="w-full h-full object-cover absolute inset-0"
-                onerror="this.style.display='none'"
               />
               <span class="font-heading text-6xl opacity-10 text-secondary select-none relative z-10">
                 {band.name[0]}
@@ -310,10 +307,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
       </p>
       <a
         href="/tickets"
-        class="inline-flex items-center gap-3 font-heading text-xl tracking-widest uppercase px-12 py-5 rounded-sm transition-all duration-200"
-        style="background: var(--color-black); color: var(--color-white); box-shadow: 0 4px 24px rgba(0,0,0,0.3);"
-        onmouseover="this.style.boxShadow='0 6px 32px rgba(0,0,0,0.5)'; this.style.transform='translateY(-2px)';"
-        onmouseout="this.style.boxShadow='0 4px 24px rgba(0,0,0,0.3)'; this.style.transform='';"
+        class="btn bg-black text-white text-xl px-12 py-5"
       >
         {cta.label}
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
