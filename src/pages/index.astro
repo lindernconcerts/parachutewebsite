@@ -5,18 +5,16 @@ import PosterWall from '@/components/home/PosterWall.astro';
 import Picture from '@/components/ui/Picture.astro';
 import bandsData from '@/data/bands.json';
 import galleryData from '@/data/gallery.json';
-import historieData from '@/data/historie.json';
 import siteData from '@/data/site.json';
-import { nextEdition } from '@/lib/edition';
-import { eventJsonLd, ticketCta } from '@/lib/season';
+import { cta, nextEdition } from '@/lib/edition';
+import { lastEdition as last } from '@/lib/history';
+import { eventJsonLd } from '@/lib/season';
 
-const cta = ticketCta(nextEdition.ticketStatus);
 const bandsById = new Map(bandsData.map(b => [b.id, b]));
 const pick = (ids: string[]) => ids.map(id => bandsById.get(id)).filter(b => b !== undefined);
 
 const lineup = pick(nextEdition.lineup);
 
-const last = historieData.filter(e => !e.upcoming && !e.cancelled).sort((a, b) => b.year - a.year)[0]!;
 const lastBands = pick(last.bands).sort((a, b) => Number(b.headliner) - Number(a.headliner));
 const lastGallery = galleryData.find(g => g.year === last.year);
 const placeholder = '/images/bands/placeholder.jpg';
@@ -111,18 +109,20 @@ const placeholder = '/images/bands/placeholder.jpg';
     <div class="container">
       <div class="recap-head" data-reveal>
         <h2>So war {last.year}</h2>
-        <p>{last.date}, ausgelassen gefeiert auf dem Schützenplatz.</p>
+        <p>{last.date}, {last.location}</p>
       </div>
-      <div class="recap-stage" data-reveal>
-        <Picture
-          src="/images/gallery/2026/1.JPG"
-          alt="Sängerin und Gitarrist im Gegenlicht auf der Bühne, Parachute Festival 2026"
-          widths={[640, 1200, 1700]}
-          sizes="(min-width: 1280px) 1232px, 100vw"
-          quality={70}
-          festival
-        />
-      </div>
+      {lastGallery?.previews[0] && (
+        <div class="recap-stage" data-reveal>
+          <Picture
+            src={lastGallery.previews[0]}
+            alt={`Foto vom ${last.name}`}
+            widths={[640, 1200, 1700]}
+            sizes="(min-width: 1280px) 1232px, 100vw"
+            quality={70}
+            festival
+          />
+        </div>
+      )}
       <ul class="recap-bands">
         {lastBands.map((band, i) => (
           <li data-reveal data-reveal-delay={String(i * 0.06)}>
@@ -164,6 +164,8 @@ const placeholder = '/images/bands/placeholder.jpg';
   h3 {
     margin-top: 0.875rem;
     font-size: 1.75rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
   li p {
     margin-top: 0.25rem;
@@ -248,6 +250,7 @@ const placeholder = '/images/bands/placeholder.jpg';
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    object-position: 50% 20%;
   }
 
   .recap {
@@ -277,6 +280,7 @@ const placeholder = '/images/bands/placeholder.jpg';
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
+    object-position: 50% 20%;
   }
 
   .posters {

@@ -5,6 +5,9 @@ export type HistoryEntry = (typeof historieData)[number];
 /** Vergangene Jahrgänge, neueste zuerst. */
 export const pastEditions = historieData.filter(e => !e.upcoming).sort((a, b) => b.year - a.year);
 
+/** Das letzte Festival, das stattgefunden hat. */
+export const lastEdition = pastEditions.find(e => !e.cancelled)!;
+
 /** Eine eigene Seite bekommt jeder Jahrgang, dessen Bands wir kennen. */
 export const hasPage = (edition: HistoryEntry): boolean => !edition.upcoming && edition.bands.length > 0;
 

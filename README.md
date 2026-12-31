@@ -54,7 +54,7 @@ Hier startet jede Vorbereitung. Kopfzeile, Startseite, Tickets, Historie, Anreis
 | `date`, `endDate` | Beginn und Ende mit Uhrzeit (Sommerzeit = `+02:00`) |
 | `ticketStatus` | `"soon"` = VVK noch nicht gestartet, `"open"` = VVK läuft, `"soldout"` = ausverkauft. Steuert alle Ticket-Knöpfe und Hinweise |
 | `ticketsUrl` | Link zu Eventfrog, zum Beispiel `"https://eventfrog.de/..."` |
-| `presaleStart` | VVK-Start als Text, zum Beispiel `"1. Februar 2027"` |
+| `presaleStart` | VVK-Start als Text, zum Beispiel `"1. Februar 2027"`. Erscheint sofort auf Startseite und Ticketseite |
 | `doors` | Einlass als Text, zum Beispiel `"17 Uhr"` |
 | `pricePresale`, `priceDoor` | Preise in Euro als Zahl, zum Beispiel `15` |
 | `lineup` | Band-IDs aus `bands.json`, Headliner zuerst |
@@ -73,7 +73,7 @@ Was noch nicht feststeht, bleibt `null`. Dann erscheint es nicht auf der Seite. 
 }
 ```
 
-Zusätzlich die Anreise-Seite prüfen: `src/pages/anreise.astro` – dort sind Parkplatz-Beschreibungen und ggf. Taxi-Nummern als Text hinterlegt, die manuell angepasst werden müssen.
+Zusätzlich die Anreise-Seite prüfen: `src/pages/anreise.astro` – dort sind Parkplatz-Beschreibungen und ggf. Taxi-Nummern als Text hinterlegt, die manuell angepasst werden müssen. Fest eingetragen ist der Schützenplatz außerdem im Kopfbild (`src/components/home/PosterHero.astro`), in den Eventdaten für Google (`src/lib/season.ts`, Adresse und Koordinaten) und in der Fußzeile (`src/components/layout/Footer.astro`).
 
 ---
 
@@ -84,12 +84,12 @@ Zusätzlich die Anreise-Seite prüfen: `src/pages/anreise.astro` – dort sind P
 ```css
 --color-primary:   #c5138d;   /* Akzentfarbe (Buttons, Badges, Glow) */
 --color-secondary: #6fc29d;   /* Sekundärfarbe (Announcement-Bar, Filter) */
---color-eyebrow:   #e854bc;   /* Eyebrow-Text – aufgehellte Primary für WCAG AA-Kontrast */
+--color-primary-text: #f07acc; /* Farbige SCHRIFT auf Dunkel: hellere Variante der Primary */
 --color-dark:      #2c282a;   /* Dunkler Hintergrund (Header, Sections) */
 --color-black:     #000000;   /* Seitenhintergrund */
 ```
 
-Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss auf `--color-black` mindestens 4.5:1 Kontrast erreichen (WCAG AA).
+Beim jährlichen CI-Tausch `--color-primary-text` immer mitanpassen: Der Wert muss auf `--color-black` und `--color-dark` mindestens 4.5:1 Kontrast erreichen (WCAG AA). `--color-primary` selbst ist nur für Flächen mit weißer Schrift da.
 
 **Logo:** Zwei Dateien ersetzen: `src/assets/images/logo.png` (Kopfzeile, Startseite, Fußzeile, ohne Rand zugeschnitten) und `public/images/Logo.png` (Google). App-Symbole: `public/images/icon-192.png` und `icon-512.png`.
 
@@ -166,7 +166,9 @@ In `src/data/site.json` bei `nextEdition`:
 2. `pricePresale` und `priceDoor` eintragen
 3. `ticketStatus` auf `"open"` setzen
 
-Alle Knöpfe heißen dann „Tickets sichern“. Wenn alles weg ist: `"soldout"`.
+Alle Knöpfe heißen dann „Tickets sichern“. Fehlt der Link bei `"open"`, bricht der Build mit einem Hinweis ab. Wenn alles weg ist: `"soldout"`.
+
+**Am Tag nach dem Festival** schaltet nur der Tageszähler selbst um („Danke, das war 2027!“). Möglichst bald `nextEdition` auf das neue Jahr setzen (Abschnitt 1) und den Jahrgang in `historie.json` abschließen (Abschnitt 6). „So war …“ auf der Startseite nimmt dann das erste Foto aus `gallery.json`.
 
 ---
 
@@ -220,7 +222,7 @@ Diese Seiten enthalten rechtlich relevante Texte und müssen vor jedem Festival 
 **Awareness-Wort** setzen (jährlich neu):
 ```html
 <!-- In src/pages/awareness.astro den Platzhalter ersetzen: -->
-<p class="font-heading text-2xl text-primary mb-2">Euer Awareness-Wort 2027</p>
+<p class="font-heading text-2xl text-primary-text mb-2">Euer Awareness-Wort 2027</p>
 ```
 
 ---
@@ -307,7 +309,7 @@ src/
 │   ├── home/            PosterHero (Kopfbild), PosterWall (letzte Plakate), DaysLeft (Tageszähler)
 │   ├── layout/          Header (animiertes Mobile-Menü), Footer
 │   ├── bands/           BandCard
-│   └── ui/              SectionHeading, SocialLinks, BackToTop, Accordion
+│   └── ui/              Picture (Bilder), FactList, SectionHeading, SocialLinks, BackToTop, Logo
 ├── data/                Inhalte (JSON) – hier werden die meisten Änderungen gemacht
 │   ├── site.json        Festivaldatum, Ort, Social Links, Maps
 │   ├── bands.json       Band Library
@@ -328,7 +330,7 @@ src/
 │   └── season.ts        Tageszähler, Ticket-Texte und Eventdaten aus site.json
 └── pages/               Eine .astro Datei pro Seite
 
-tests/                   Prüfungen: erst bauen, dann node --test tests/season.test.mjs tests/site.test.mjs
+tests/                   Prüfungen (ab Node 22.18): erst bauen, dann node --test tests/season.test.mjs tests/site.test.mjs
 ```
 
 ---

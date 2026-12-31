@@ -4,11 +4,10 @@ import DaysLeft from '@/components/home/DaysLeft.astro';
 import FactList from '@/components/ui/FactList.astro';
 import Picture from '@/components/ui/Picture.astro';
 import siteData from '@/data/site.json';
-import { nextEdition } from '@/lib/edition';
-import { formatEuro, ticketCta } from '@/lib/season';
+import { cta, nextEdition } from '@/lib/edition';
+import { formatEuro } from '@/lib/season';
 
 const { ticketStatus, ticketsUrl, presaleStart, doors, pricePresale, priceDoor } = nextEdition;
-const cta = ticketCta(ticketStatus);
 const soldout = ticketStatus === 'soldout';
 const shopUrl = ticketStatus === 'open' ? ticketsUrl : null;
 
@@ -38,7 +37,7 @@ const facts = [
         ) : (
           <a href={siteData.social.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-black text-xl">Auf Instagram folgen</a>
         )}
-        <p class="days"><DaysLeft date={nextEdition.date} /></p>
+        <p class="days"><DaysLeft /></p>
       </div>
 
       <div class="ticket">

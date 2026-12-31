@@ -3,10 +3,9 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import Picture from '@/components/ui/Picture.astro';
 import DaysLeft from '@/components/home/DaysLeft.astro';
 import bandsData from '@/data/bands.json';
-import { nextEdition } from '@/lib/edition';
+import { cta, nextEdition } from '@/lib/edition';
 import { hasPage, pastEditions } from '@/lib/history';
 import { resolveImage } from '@/lib/images';
-import { ticketCta } from '@/lib/season';
 
 const nameOf = new Map(bandsData.map(b => [b.id, b.name]));
 const editions = pastEditions.map(e => ({
@@ -25,7 +24,6 @@ const eras = [
 
 // 2021 fiel aus, dafür gab es nie ein Plakat
 const wanted = editions.filter(e => !e.hasPoster && e.era === 'osterrock').map(e => String(e.year)).sort();
-const cta = ticketCta(nextEdition.ticketStatus);
 ---
 
 <PageLayout
@@ -78,7 +76,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
     <div class="container">
       <h2>Weiter geht es {nextEdition.year}</h2>
       <p>{nextEdition.dateDisplay}, {nextEdition.location}</p>
-      <p class="days"><DaysLeft date={nextEdition.date} /></p>
+      <p class="days"><DaysLeft /></p>
       <a href="/tickets/" class="btn btn-black text-xl">{cta.label}</a>
     </div>
   </section>

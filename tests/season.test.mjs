@@ -26,11 +26,12 @@ test('daysUntil zählt Kalendertage in Berlin, nicht 24-Stunden-Blöcke', () => 
 });
 
 test('daysLabel deckt alle Phasen ab', () => {
-  assert.equal(daysLabel(T, new Date('2026-12-31T12:00:00+01:00')), 'Noch 114 Tage');
-  assert.equal(daysLabel(T, new Date('2027-04-22T12:00:00+02:00')), 'Noch 2 Tage');
-  assert.equal(daysLabel(T, new Date('2027-04-23T12:00:00+02:00')), 'Morgen geht es los');
-  assert.equal(daysLabel(T, new Date('2027-04-24T10:00:00+02:00')), 'Heute!');
-  assert.equal(daysLabel(T, new Date('2027-04-25T12:00:00+02:00')), 'Danke, das war 2027!');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2026-12-31T12:00:00+01:00')), 'Noch 114 Tage');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2027-04-22T12:00:00+02:00')), 'Noch 2 Tage');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2027-04-23T12:00:00+02:00')), 'Morgen geht es los');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2027-04-24T10:00:00+02:00')), 'Heute!');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2027-04-25T00:30:00+02:00')), 'Heute!');
+  assert.equal(daysLabel(T, edition.endDate, new Date('2027-04-25T12:00:00+02:00')), 'Danke, das war 2027!');
 });
 
 test('ticketCta passt zum Status', () => {
@@ -39,7 +40,8 @@ test('ticketCta passt zum Status', () => {
     ticketCta('soon').note,
     'Der Vorverkauf startet später. Den Termin geben wir hier und auf Instagram bekannt.',
   );
-  assert.equal(ticketCta('open').label, 'Tickets sichern');
+  assert.equal(ticketCta('soon', '1. Februar 2027').note, 'Der Vorverkauf startet am 1. Februar 2027.');
+  assert.equal(ticketCta('open', '1. Februar 2027').label, 'Tickets sichern');
   assert.equal(ticketCta('soldout').label, 'Ausverkauft');
 });
 

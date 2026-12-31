@@ -1,9 +1,7 @@
 ---
 import Logo from '@/components/ui/Logo.astro';
-import { nextEdition } from '@/lib/edition';
-import { ticketCta } from '@/lib/season';
+import { cta, nextEdition } from '@/lib/edition';
 
-const cta = ticketCta(nextEdition.ticketStatus);
 
 const navLinks = [
   { href: '/',              label: 'Start' },

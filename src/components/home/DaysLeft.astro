@@ -1,21 +1,17 @@
 ---
+import { nextEdition } from '@/lib/edition';
 import { daysLabel } from '@/lib/season';
 
-interface Props {
-  date: string;
-  class?: string;
-}
-
-const { date, class: className } = Astro.props;
+const { date, endDate } = nextEdition;
 ---
 
-<span class={className} data-days-left={date}>{daysLabel(date, new Date())}</span>
+<span data-days-left={date} data-end={endDate}>{daysLabel(date, endDate, new Date())}</span>
 
 <script>
   import { daysLabel } from '@/lib/season';
 
   // Der Build kann Tage alt sein, deshalb einmal mit dem heutigen Datum nachrechnen.
   document.querySelectorAll<HTMLElement>('[data-days-left]').forEach(el => {
-    el.textContent = daysLabel(el.dataset.daysLeft!, new Date());
+    el.textContent = daysLabel(el.dataset.daysLeft!, el.dataset.end!, new Date());
   });
 </script>

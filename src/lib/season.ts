@@ -35,11 +35,12 @@ export function daysUntil(targetIso: string, now: Date): number {
   return (day(new Date(targetIso)) - day(now)) / DAY;
 }
 
-export function daysLabel(targetIso: string, now: Date): string {
+export function daysLabel(targetIso: string, endIso: string, now: Date): string {
   const days = daysUntil(targetIso, now);
   if (days > 1) return `Noch ${days} Tage`;
   if (days === 1) return 'Morgen geht es los';
-  if (days === 0) return 'Heute!';
+  // Das Festival läuft über Mitternacht
+  if (days === 0 || (days < 0 && now < new Date(endIso))) return 'Heute!';
   return `Danke, das war ${berlinDate.format(new Date(targetIso)).slice(0, 4)}!`;
 }
 
@@ -58,7 +59,11 @@ const CTA: Record<TicketStatus, { label: string; note: string }> = {
   },
 };
 
-export function ticketCta(status: TicketStatus): { label: string; note: string } {
+/** presaleStart kommt als Text, zum Beispiel „1. Februar 2027“. */
+export function ticketCta(status: TicketStatus, presaleStart: string | null = null): { label: string; note: string } {
+  if (status === 'soon' && presaleStart) {
+    return { ...CTA.soon, note: `Der Vorverkauf startet am ${presaleStart}.` };
+  }
   return CTA[status];
 }
 

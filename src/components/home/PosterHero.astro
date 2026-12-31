@@ -2,10 +2,9 @@
 import Picture from '@/components/ui/Picture.astro';
 import DaysLeft from './DaysLeft.astro';
 import ravens from '@/assets/images/logo.png';
-import { nextEdition } from '@/lib/edition';
-import { ticketCta } from '@/lib/season';
+import { cta, nextEdition } from '@/lib/edition';
+import { lastEdition } from '@/lib/history';
 
-const cta = ticketCta(nextEdition.ticketStatus);
 // Tag und Jahr stehen wie auf dem Plakat in zwei Zeilen
 const [, month, day] = nextEdition.date.slice(0, 10).split('-');
 ---
@@ -29,10 +28,10 @@ const [, month, day] = nextEdition.date.slice(0, 10).split('-');
       <div class="words">
         <h1>Parachute Festival <span>Lindern</span></h1>
         <p class="tagline">Rock und Punk unterm Fallschirm</p>
-        <p class="days"><DaysLeft date={nextEdition.date} /></p>
+        <p class="days"><DaysLeft /></p>
         <div class="actions">
           <a href="/tickets/" class="btn btn-black text-xl">{cta.label}</a>
-          <a href="#rueckblick" class="text-link">So war {nextEdition.year - 1}</a>
+          <a href="#rueckblick" class="text-link">So war {lastEdition.year}</a>
         </div>
       </div>
 

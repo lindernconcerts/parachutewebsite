@@ -19,7 +19,7 @@ const hasAny = Object.values(links).some(Boolean);
 ---
 
 {hasAny && (
-  <div class={`flex gap-3 items-center ${className}`}>
+  <div class={`flex flex-wrap items-center -ml-3 ${className}`}>
     {links.spotify && (
       <a href={links.spotify} target="_blank" rel="noopener noreferrer" aria-label="Spotify"
         class="social-icon-link transition-colors hover:text-primary-text" style="color: var(--color-text-muted);">
@@ -62,3 +62,13 @@ const hasAny = Object.values(links).some(Boolean);
     )}
   </div>
 )}
+
+<style>
+  /* Tippfläche 44 × 44, das Symbol selbst bleibt klein */
+  .social-icon-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+</style>
