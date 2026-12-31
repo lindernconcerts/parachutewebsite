@@ -1,4 +1,5 @@
 ---
+import Logo from '@/components/ui/Logo.astro';
 import DaysLeft from './DaysLeft.astro';
 import { nextEdition } from '@/lib/edition';
 import { ticketCta } from '@/lib/season';
@@ -27,11 +28,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
   <div class="container relative z-10 py-24">
     <!-- Logo -->
     <div class="mb-8 animate-fade-up">
-      <img
-        src="/images/Logo.png"
-        alt="Parachute Festival"
-        class="h-24 md:h-36 w-auto mx-auto object-contain"
-      />
+      <Logo height={144} class="h-24 md:h-36 w-auto mx-auto" />
     </div>
 
     <!-- Tagline -->

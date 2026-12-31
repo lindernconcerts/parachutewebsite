@@ -1,0 +1,46 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { imageWidth, resolveImage } from '@/lib/images';
+
+interface Props {
+  /** Pfad wie in den JSON-Dateien oder ein importiertes Bild */
+  src: string | ImageMetadata;
+  alt: string;
+  /** Breiten in Pixeln, die gebaut werden. Größer als das Original wird nie. */
+  widths?: number[];
+  sizes?: string;
+  /** Ersatzbild, falls die Datei fehlt. Ohne Ersatz entfällt das Bild. */
+  fallback?: string;
+  /** Sofort laden, nur für das Bild ganz oben */
+  priority?: boolean;
+  quality?: number;
+  class?: string;
+}
+
+const {
+  src, alt, widths = [400, 800], sizes = '100vw', fallback, priority = false, quality = 78, class: className,
+} = Astro.props;
+
+const image = typeof src === 'string' ? resolveImage(src) ?? (fallback ? resolveImage(fallback) : null) : src;
+const full = image ? imageWidth(image) : 0;
+const usable = widths.filter(w => w < full);
+// Reicht das Original nicht für alle Breiten, kommt es in voller Breite dazu
+if (usable.length < widths.length) usable.push(full);
+---
+
+{image && (
+  <Image
+    src={image}
+    alt={alt}
+    width={usable.at(-1)}
+    widths={usable}
+    sizes={sizes}
+    format="webp"
+    quality={quality}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    class={className}
+  />
+)}

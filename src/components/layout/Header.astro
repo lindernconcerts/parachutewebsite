@@ -1,4 +1,5 @@
 ---
+import Logo from '@/components/ui/Logo.astro';
 import { nextEdition } from '@/lib/edition';
 import { ticketCta } from '@/lib/season';
 
@@ -43,7 +44,7 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
   <header class="main-header">
     <div class="container flex items-center justify-between h-16 md:h-20">
       <a href="/" class="flex items-center gap-3 shrink-0">
-        <img src="/images/Logo.png" alt="Parachute Festival, zur Startseite" class="h-12 md:h-14 w-auto object-contain" />
+        <Logo height={56} alt="Parachute Festival, zur Startseite" class="h-12 md:h-14 w-auto" />
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">

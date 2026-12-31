@@ -1,7 +1,7 @@
 // Prüft das gebaute HTML in dist/. Vorher: npm run build
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -86,4 +86,21 @@ test('echte Umlaute in allen sichtbaren Texten', () => {
 test('Partner ohne Logo erscheinen als Schriftzug', () => {
   assert.ok(!page('/partner/').includes('placeholder'));
   assert.ok(text(page('/partner/')).includes('Fahrschule Timm Niehoff'));
+});
+
+test('Bilder: Maße gesetzt, vorhanden, höchstens 250 KB', () => {
+  for (const p of pages) {
+    for (const [tag] of p.html.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(tag, /\swidth="\d+"/, `${p.path}: ${tag}`);
+      assert.match(tag, /\sheight="\d+"/, `${p.path}: ${tag}`);
+      const srcset = tag.match(/\ssrcset="([^"]*)"/)?.[1] ?? '';
+      const urls = [tag.match(/\ssrc="([^"]*)"/)[1], ...srcset.split(', ').filter(Boolean).map(s => s.split(' ')[0])];
+      for (const url of urls.filter(u => u.startsWith('/'))) {
+        const file = join(dist, decodeURIComponent(url));
+        assert.ok(existsSync(file), `${p.path}: ${url} fehlt`);
+        const kb = statSync(file).size / 1024;
+        assert.ok(kb <= 250, `${p.path}: ${url} hat ${Math.round(kb)} KB`);
+      }
+    }
+  }
 });

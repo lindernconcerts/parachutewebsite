@@ -1,4 +1,5 @@
 ---
+import Picture from '@/components/ui/Picture.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
 import { yearLabel } from '@/lib/history';
 
@@ -32,12 +33,12 @@ const { band } = Astro.props;
 <div class="card flex flex-col overflow-hidden h-full">
   <!-- Image -->
   <div class="relative aspect-video overflow-hidden bg-[var(--color-bg-section)]">
-    <img
+    <Picture
       src={band.image}
+      fallback="/images/bands/placeholder.jpg"
       alt={band.name}
-      loading="lazy"
-      width="400"
-      height="400"
+      widths={[400, 720]}
+      sizes="(min-width: 1280px) 290px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       class="w-full h-full object-cover"
     />
     {band.headliner && (

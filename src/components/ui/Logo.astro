@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+
+interface Props {
+  alt?: string;
+  height?: number;
+  class?: string;
+}
+
+const { alt = 'Parachute Festival', height = 56, class: className } = Astro.props;
+---
+
+<Image src={logo} alt={alt} height={height} densities={[1, 2]} format="webp" quality={85} loading="eager" class={className} />

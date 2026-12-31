@@ -91,7 +91,7 @@ Zusätzlich die Anreise-Seite prüfen: `src/pages/anreise.astro` – dort sind P
 
 Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss auf `--color-black` mindestens 4.5:1 Kontrast erreichen (WCAG AA).
 
-**Logo:** `public/images/Logo.png` – gleicher Dateiname, einfach ersetzen. Wird in Header, Hero und Footer verwendet.
+**Logo:** Zwei Dateien ersetzen: `src/assets/images/logo.png` (Kopfzeile, Startseite, Fußzeile, ohne Rand zugeschnitten) und `public/images/Logo.png` (Google). App-Symbole: `public/images/icon-192.png` und `icon-512.png`.
 
 **Favicon:** `public/favicon.svg` ist das primäre Icon (Vektorformat, vom Browser bevorzugt). Zusätzlich `public/favicon.ico` als Fallback für ältere Browser ersetzen. Beide müssen gleich aussehen.
 
@@ -99,8 +99,9 @@ Beim jährlichen CI-Tausch `--color-eyebrow` immer mitanpassen: Der Wert muss au
 
 | Datei | Verwendet für |
 |---|---|
-| `public/images/bands/placeholder.jpg` | Bands ohne Foto in der Band Library |
-| `public/images/partners/placeholder.jpg` | Partner ohne Logo auf der Partnerseite |
+| `src/assets/images/bands/placeholder.jpg` | Bands ohne Foto in der Band Library |
+
+Partner ohne Logo erscheinen automatisch als Schriftzug.
 
 **Fonts wechseln** – Fonts sind selbst-gehostet:
 1. Neue woff2-Dateien unter `public/fonts/` ablegen (je Font: latin + latin-ext)
@@ -150,8 +151,8 @@ Bands, die wieder spielen – einfach das neue Jahr ergänzen:
 "parachuteFestivals": [2024, 2027]
 ```
 
-**Bandbilder** unter `public/images/bands/{band-slug}.jpg` ablegen.
-Die Suche, A-Z-Filter und Jahresfilter aktualisieren sich automatisch.
+**Bandbilder** unter `src/assets/images/bands/{band-slug}.jpg` ablegen, gern in voller Größe: Beim Build werden sie automatisch verkleinert. Im JSON bleibt der Pfad `/images/bands/...`.
+Die Suche und der Jahresfilter aktualisieren sich automatisch.
 
 ---
 
@@ -198,7 +199,7 @@ Alle Knöpfe heißen dann „Tickets sichern“. Wenn alles weg ist: `"soldout"`
 }
 ```
 
-Plakatbild unter `public/images/historie/2027.jpg` (oder `.png`) ablegen.
+Plakatbild unter `src/assets/images/historie/2027.jpg` (oder `.png`) ablegen.
 
 ---
 
@@ -226,7 +227,7 @@ Diese Seiten enthalten rechtlich relevante Texte und müssen vor jedem Festival 
 
 - Neue Partner hinzufügen (`"tier": "kooperation"` oder `"tier": "partner"`)
 - Nicht mehr aktive Partner entfernen oder auf inaktiv setzen
-- Logos unter `public/images/partners/{id}.jpg` ablegen
+- Logos unter `src/assets/images/partners/{id}.jpg` ablegen
 
 ---
 
@@ -257,7 +258,7 @@ Diese Seiten enthalten rechtlich relevante Texte und müssen vor jedem Festival 
 }
 ```
 
-Vorschaubilder unter `public/images/gallery/2027/1.jpg` und `2.jpg` ablegen.
+Vorschaubilder unter `src/assets/images/gallery/2027/1.jpg` und `2.jpg` ablegen.
 
 ---
 
@@ -280,11 +281,7 @@ Nach dem Festivalwechsel diese Dateien prüfen:
 ```
 public/                  Statische Dateien (werden 1:1 deployed)
 ├── fonts/               Selbst-gehostete Webfonts (woff2, latin + latin-ext)
-├── images/
-│   ├── bands/           Bandfotos: {band-id}.jpg
-│   ├── partners/        Partner-Logos: {partner-id}.jpg/.png
-│   ├── gallery/         Galerie-Vorschaubilder: {jahr}/1.jpg, 2.jpg
-│   └── historie/        Festival-Plakate: {jahr}.jpg oder {jahr}.png
+├── images/              Logo, App-Symbole, Vorschaubild
 ├── _headers             Cloudflare Security- & Cache-Header
 ├── _redirects           URL-Weiterleitungen
 ├── robots.txt           Crawler-Regeln (inkl. AI-Crawler)
@@ -298,6 +295,11 @@ public/                  Statische Dateien (werden 1:1 deployed)
     └── security.txt     Sicherheitskontakt
 
 src/
+├── assets/images/       Alle übrigen Bilder, werden beim Build verkleinert
+│   ├── bands/           Bandfotos: {band-id}.jpg
+│   ├── partners/        Partner-Logos: {partner-id}.jpg/.png
+│   ├── gallery/         Galerie-Vorschaubilder: {jahr}/1.jpg, 2.jpg
+│   └── historie/        Festival-Plakate: {jahr}.jpg oder {jahr}.png
 ├── components/
 │   ├── home/            Hero, DaysLeft (Tageszähler)
 │   ├── layout/          Header (animiertes Mobile-Menü), Footer
@@ -319,6 +321,7 @@ src/
 │   ├── BaseLayout.astro HTML-Shell, Preload-Links, Meta-Tags, JSON-LD
 │   └── PageLayout.astro Wrapper mit Header, Footer und Back-to-Top
 ├── lib/
+│   ├── images.ts        Findet Bilder zu den Pfaden aus den JSON-Dateien
 │   └── season.ts        Tageszähler, Ticket-Texte und Eventdaten aus site.json
 └── pages/               Eine .astro Datei pro Seite
 

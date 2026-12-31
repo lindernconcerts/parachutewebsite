@@ -1,4 +1,5 @@
 ---
+import Picture from '@/components/ui/Picture.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import galleryData from '@/data/gallery.json';
@@ -41,10 +42,11 @@ const sorted = [...galleryData].sort((a, b) => b.year - a.year);
                     class="relative overflow-hidden flex items-center justify-center"
                     style="aspect-ratio: 4/3; background: var(--color-dark);"
                   >
-                    <img
+                    <Picture
                       src={src}
-                      alt={`${gallery.title} – Vorschau ${i + 1}`}
-                      loading="lazy"
+                      alt={`${gallery.title}, Foto ${i + 1}`}
+                      widths={[480, 900]}
+                      sizes="(min-width: 1024px) 460px, 50vw"
                       class="w-full h-full object-cover"
                     />
                   </div>

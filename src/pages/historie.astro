@@ -1,4 +1,6 @@
 ---
+import Picture from '@/components/ui/Picture.astro';
+import { resolveImage } from '@/lib/images';
 import PageLayout from '@/layouts/PageLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import DaysLeft from '@/components/home/DaysLeft.astro';
@@ -10,7 +12,9 @@ import { ticketCta } from '@/lib/season';
 
 const bandsById = new Map(bandsData.map(b => [b.id, b]));
 
-const sorted = [...historieData].sort((a, b) => b.year - a.year);
+const sorted = historieData
+  .map(e => ({ ...e, poster: !e.upcoming && resolveImage(e.poster) ? e.poster : '' }))
+  .sort((a, b) => b.year - a.year);
 const upcoming = sorted.find(e => e.upcoming);
 const parachute = sorted.filter(e => e.era === 'parachute' && !e.upcoming);
 const osterrock = sorted.filter(e => e.era === 'osterrock');
@@ -92,12 +96,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
                   class="poster-container flex items-center justify-center p-4"
                   style="background: var(--color-bg-card);"
                 >
-                  <img
-                    src={edition.poster}
-                    alt={`Plakat ${edition.name}`}
-                    loading="lazy"
-                    class="max-h-80 object-contain"
-                  />
+                  <Picture src={edition.poster} alt={`Plakat ${edition.name}`} widths={[240, 480]} sizes="240px" class="max-h-80 w-auto object-contain" />
                 </div>
               )}
 
@@ -187,12 +186,7 @@ const cta = ticketCta(nextEdition.ticketStatus);
                   class="poster-container flex items-center justify-center p-4"
                   style="background: var(--color-bg-card);"
                 >
-                  <img
-                    src={edition.poster}
-                    alt={`Plakat ${edition.name}`}
-                    loading="lazy"
-                    class="max-h-80 object-contain"
-                  />
+                  <Picture src={edition.poster} alt={`Plakat ${edition.name}`} widths={[240, 480]} sizes="240px" class="max-h-80 w-auto object-contain" />
                 </div>
               )}
 

@@ -1,4 +1,5 @@
 ---
+import Picture from '@/components/ui/Picture.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
@@ -215,12 +216,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
               class="relative aspect-video lg:aspect-auto flex items-center justify-center"
               style="background: var(--color-bg-card); min-height: 280px;"
             >
-              <img
-                src={band.image}
-                alt={band.name}
-                loading="lazy"
-                class="w-full h-full object-cover absolute inset-0"
-              />
+              <Picture src={band.image} alt={band.name} widths={[640, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-full object-cover absolute inset-0" />
             </div>
 
             <!-- Content -->
@@ -251,12 +247,7 @@ const lineup2026 = lineup2026Raw.map(band => ({
               class="relative aspect-video flex items-center justify-center overflow-hidden"
               style="background: var(--color-bg-card);"
             >
-              <img
-                src={band.image}
-                alt={band.name}
-                loading="lazy"
-                class="w-full h-full object-cover absolute inset-0"
-              />
+              <Picture src={band.image} alt={band.name} widths={[400, 720]} sizes="(min-width: 768px) 33vw, 100vw" quality={65} class="w-full h-full object-cover absolute inset-0" />
               <span class="font-heading text-6xl opacity-10 text-secondary select-none relative z-10">
                 {band.name[0]}
               </span>
