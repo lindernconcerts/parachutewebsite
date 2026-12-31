@@ -203,6 +203,8 @@ Alle Knöpfe heißen dann „Tickets sichern“. Wenn alles weg ist: `"soldout"`
 
 Plakatbild unter `src/assets/images/historie/2027.jpg` (oder `.png`) ablegen.
 
+Sobald ein vergangener Jahrgang Bands hat, bekommt er von selbst eine eigene Seite, zum Beispiel `/historie/2027/`, mit Plakat, Bands und den Fotos aus `gallery.json`.
+
 ---
 
 ### 7. AGB, Jugendschutz & Awareness prüfen

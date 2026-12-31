@@ -17,7 +17,7 @@ const posters = historieData
 <ul class="wall">
   {posters.map(e => (
     <li>
-      <a href="/historie/">
+      <a href={`/historie/${e.year}/`}>
         <Picture
           src={e.poster}
           alt={`Plakat ${e.name}`}

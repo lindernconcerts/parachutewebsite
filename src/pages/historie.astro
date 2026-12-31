@@ -1,241 +1,219 @@
 ---
-import Picture from '@/components/ui/Picture.astro';
-import { resolveImage } from '@/lib/images';
 import PageLayout from '@/layouts/PageLayout.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Picture from '@/components/ui/Picture.astro';
 import DaysLeft from '@/components/home/DaysLeft.astro';
-import HistorieBandEntry from '@/components/bands/HistorieBandEntry.astro';
-import historieData from '@/data/historie.json';
 import bandsData from '@/data/bands.json';
 import { nextEdition } from '@/lib/edition';
+import { hasPage, pastEditions } from '@/lib/history';
+import { resolveImage } from '@/lib/images';
 import { ticketCta } from '@/lib/season';
 
-const bandsById = new Map(bandsData.map(b => [b.id, b]));
+const nameOf = new Map(bandsData.map(b => [b.id, b.name]));
+const editions = pastEditions.map(e => ({
+  ...e,
+  page: hasPage(e),
+  hasPoster: resolveImage(e.poster) !== null,
+  bandNames: e.bands.map(id => nameOf.get(id) ?? id).join(', '),
+}));
 
-const sorted = historieData
-  .map(e => ({ ...e, poster: !e.upcoming && resolveImage(e.poster) ? e.poster : '' }))
-  .sort((a, b) => b.year - a.year);
-const upcoming = sorted.find(e => e.upcoming);
-const parachute = sorted.filter(e => e.era === 'parachute' && !e.upcoming);
-const osterrock = sorted.filter(e => e.era === 'osterrock');
+// Jahre ohne Bands und ohne Text stehen gesammelt unter „Wer hat noch ein Plakat?“
+const shown = editions.filter(e => e.page || e.description);
+const eras = [
+  { id: 'parachute', title: 'Parachute Festival', text: 'Seit 2019 unter diesem Namen.' },
+  { id: 'osterrock', title: 'Osterrock', text: 'So hießen wir von 2000 bis 2018.' },
+].map(era => ({ ...era, editions: shown.filter(e => e.era === era.id) }));
 
+// 2021 fiel aus, dafür gab es nie ein Plakat
+const wanted = editions.filter(e => !e.hasPoster && e.era === 'osterrock').map(e => String(e.year)).sort();
 const cta = ticketCta(nextEdition.ticketStatus);
 ---
 
 <PageLayout
-  title="Festival Historie"
-  description="Parachute Festival seit 2000 – ehemals bekannt als Osterrock Lindern. Alle Festivals von 2000 bis heute."
+  title="Historie: alle Plakate und Bands seit 2000"
+  description="Alle Jahrgänge des Parachute Festivals Lindern, bis 2018 Osterrock: Plakate, Bands, Termine und Fotos von 2000 bis heute."
 >
-  <!-- Page Header -->
-  <section
-    class="py-12 md:py-20 text-center relative"
-    style="background: var(--color-bg-section); border-bottom: 1px solid var(--color-border);"
-  >
-    <div class="container">
-      <p class="eyebrow mb-4">Seit dem Jahr 2000</p>
-      <h1 class="font-heading text-5xl sm:text-6xl md:text-8xl text-white">Festival Historie</h1>
-      <p class="mt-6 max-w-2xl mx-auto text-base leading-relaxed" style="color: var(--color-text-muted);">
-        Parachute Festival seit 2000! Ehemals bekannt als Osterrock Lindern hat unser Festival
-        nun schon eine Tradition. Hier ein Überblick über unsere Festivals.
-      </p>
-    </div>
-  </section>
+  <div class="container">
+    <header class="head">
+      <h1>Historie</h1>
+      <p>Seit 2000 machen wir in Lindern Festival, erst als Osterrock, seit 2019 als Parachute. Jedes Plakat führt zu seinem Jahrgang.</p>
+    </header>
 
-  <!-- 2027: Nächstes Festival -->
-  {upcoming && (
-    <section
-      class="py-16 relative overflow-hidden"
-      style="background: var(--color-bg-section); border-bottom: 1px solid var(--color-border);"
-    >
-      <div
-        class="absolute inset-0 pointer-events-none"
-        style="background: radial-gradient(ellipse at 50% 100%, var(--color-glow) 0%, transparent 60%);"
-        aria-hidden="true"
-      ></div>
-      <div class="container relative z-10 text-center">
-        <span class="badge-primary mb-6 inline-block text-base px-4 py-1">Das nächste Festival</span>
-        <h2 class="font-heading text-5xl md:text-7xl text-white mb-10">{upcoming.name}</h2>
-        <p class="font-heading text-5xl md:text-7xl text-white leading-none">
-          <DaysLeft date={nextEdition.date} />
-        </p>
-        <p class="mt-4 text-lg md:text-xl font-semibold" style="color: var(--color-secondary);">{nextEdition.dateDisplay}</p>
-        <p class="mt-1" style="color: var(--color-text-muted);">{nextEdition.location}</p>
-        <div class="mt-10">
-          <a href="/tickets/" class="btn-primary">{cta.label}</a>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Parachute Era -->
-  <section class="section">
-    <div class="container max-w-5xl">
-      <SectionHeading
-        eyebrow="2019 – heute"
-        title="Parachute Festival"
-        align="left"
-      />
-
-      <div class="space-y-6">
-        {parachute.map(edition => (
-          <div
-            class={`rounded-sm overflow-hidden ${
-              edition.cancelled
-                ? 'opacity-60'
-                : edition.coronaNote
-                ? ''
-                : ''
-            }`}
-            style={`border: 1px solid ${edition.cancelled ? 'var(--color-border)' : 'var(--color-border)'};`}
-          >
-            <div class={`grid ${edition.poster ? 'grid-cols-1 md:grid-cols-[240px_1fr]' : 'grid-cols-1'}`}>
-
-              <!-- Poster -->
-              {edition.poster && (
-                <div
-                  class="poster-container flex items-center justify-center p-4"
-                  style="background: var(--color-bg-card);"
-                >
-                  <Picture src={edition.poster} alt={`Plakat ${edition.name}`} widths={[240, 480]} sizes="240px" class="max-h-80 w-auto object-contain" />
-                </div>
-              )}
-
-              <!-- Content -->
-              <div class="p-6 md:p-8" style="background: var(--color-bg-card);">
-                <div class="flex flex-wrap items-baseline gap-3 mb-3">
-                  <span class="font-heading text-4xl md:text-5xl text-white">{edition.name}</span>
-                  {edition.cancelled && (
-                    <span class="badge" style="background: rgba(255,80,80,0.15); color: #ff8080;">Abgesagt</span>
+    {eras.map((era, eraIndex) => (
+      <section class="era">
+        <h2>{era.title}</h2>
+        <p class="era-text">{era.text}</p>
+        <ul>
+          {era.editions.map((e, i) => {
+            const Tag = e.page ? 'a' : 'div';
+            return (
+              <li>
+                <Tag href={e.page ? `/historie/${e.year}/` : undefined}>
+                  {e.hasPoster ? (
+                    <Picture src={e.poster} alt={`Plakat ${e.name}`} widths={[300, 560]} sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw" quality={70} priority={eraIndex === 0 && i < 2} />
+                  ) : (
+                    <span class="blank" aria-hidden="true">{e.year}</span>
                   )}
-                  {edition.coronaNote && (
-                    <span class="badge" style="background: rgba(255,200,0,0.15); color: #ffc800;">Corona-Edition</span>
-                  )}
-                </div>
-
-                {(edition.date || edition.location) && (
-                  <p class="text-sm mb-3" style="color: var(--color-text-muted);">
-                    {edition.date && <span>📅 {edition.date}</span>}
-                    {edition.date && edition.location && <span>&nbsp;·&nbsp;</span>}
-                    {edition.location && <span>📍 {edition.location}</span>}
-                  </p>
-                )}
-
-                {edition.description && (
-                  <p class="text-base leading-relaxed" style="color: var(--color-text-muted);">
-                    {edition.description}
-                  </p>
-                )}
-
-                {Array.isArray(edition.bands) && edition.bands.length > 0 && (
-                  <div class="mt-5 pt-5 space-y-5" style="border-top: 1px solid var(--color-border);">
-                    {(edition.bands as string[]).map(id => {
-                      const bandData = bandsById.get(id);
-                      const name = bandData?.name ?? id;
-                      return <HistorieBandEntry name={name} bandData={bandData} />;
-                    })}
-                  </div>
-                )}
-
-                {!edition.poster && !edition.cancelled && !edition.description && !edition.bands?.length && (
-                  <p class="text-sm italic" style="color: var(--color-text-muted);">
-                    Infos folgen…
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Divider with era transition -->
-  <div class="container max-w-5xl">
-    <div class="relative py-4">
-      <div class="divider-primary"></div>
-      <div
-        class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-6 py-2 rounded-full font-heading text-xl tracking-widest"
-        style="background: var(--color-dark); color: var(--color-secondary);"
-      >
-        Früher bekannt als
-      </div>
-    </div>
+                  <h3>{e.name}</h3>
+                </Tag>
+                {e.cancelled && <p class="cancelled">Abgesagt</p>}
+                {e.date && !e.cancelled && <p>{e.date}</p>}
+                {e.bandNames ? <p class="bands">{e.bandNames}</p> : <p class="bands">{e.description}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
   </div>
 
-  <!-- Osterrock Era -->
-  <section class="section">
-    <div class="container max-w-5xl">
-      <SectionHeading
-        eyebrow="2000 – 2018"
-        title="Osterrock Festival"
-        subtitle="Bevor es Parachute hieß, rockte Lindern unter dem Namen Osterrock."
-        align="left"
-      />
-
-      <div class="space-y-4">
-        {osterrock.map(edition => (
-          <div
-            class="rounded-sm overflow-hidden"
-            style={`border: 1px solid ${edition.missing ? 'var(--color-border)' : 'var(--color-border)'}; opacity: ${edition.missing && !edition.bands.length && !edition.description ? '0.5' : '1'};`}
-          >
-            <div class={`grid ${edition.poster ? 'grid-cols-1 md:grid-cols-[240px_1fr]' : 'grid-cols-1'}`}>
-
-              <!-- Poster -->
-              {edition.poster && (
-                <div
-                  class="poster-container flex items-center justify-center p-4"
-                  style="background: var(--color-bg-card);"
-                >
-                  <Picture src={edition.poster} alt={`Plakat ${edition.name}`} widths={[240, 480]} sizes="240px" class="max-h-80 w-auto object-contain" />
-                </div>
-              )}
-
-              <!-- Content -->
-              <div class="p-6" style="background: var(--color-bg-card);">
-                <div class="flex flex-wrap items-baseline gap-3 mb-2">
-                  <span class="font-heading text-3xl md:text-4xl text-white">{edition.name}</span>
-                  {edition.missing && (
-                    <span class="text-sm italic" style="color: var(--color-text-muted);">wird noch vermisst</span>
-                  )}
-                </div>
-
-                {(edition.date || edition.location) && (
-                  <p class="text-sm mb-3" style="color: var(--color-text-muted);">
-                    {edition.date && <span>📅 {edition.date}</span>}
-                    {edition.date && edition.location && <span>&nbsp;·&nbsp;</span>}
-                    {edition.location && <span>📍 {edition.location}</span>}
-                  </p>
-                )}
-
-                {edition.description && (
-                  <p class="text-base leading-relaxed mb-4" style="color: var(--color-text-muted);">
-                    {edition.description}
-                  </p>
-                )}
-
-                {Array.isArray(edition.bands) && edition.bands.length > 0 && (
-                  <div class="mt-5 pt-5 space-y-5" style="border-top: 1px solid var(--color-border);">
-                    {(edition.bands as string[]).map(id => {
-                      const bandData = bandsById.get(id);
-                      const name = bandData?.name ?? id;
-                      return <HistorieBandEntry name={name} bandData={bandData} />;
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+  <section class="wanted on-green">
+    <div class="container">
+      <h2>Wer hat noch ein Plakat von damals?</h2>
+      <p>Uns fehlen {new Intl.ListFormat('de').format(wanted)}. Auch über alte Fotos und Bandnamen freuen wir uns.</p>
+      <a href="/kontakt/" class="btn btn-black text-xl">Schreib uns</a>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="section" style="background: var(--color-bg-section);">
-    <div class="container text-center">
-      <p class="font-heading text-5xl text-white mb-2">Teil der Geschichte werden?</p>
-      <p class="mb-8" style="color: var(--color-text-muted);">Dann sei am {nextEdition.dateDisplay} dabei!</p>
-      <a href="/tickets/" class="btn-primary">{cta.label}</a>
+  <section class="next on-magenta">
+    <div class="container">
+      <h2>Weiter geht es {nextEdition.year}</h2>
+      <p>{nextEdition.dateDisplay}, {nextEdition.location}</p>
+      <p class="days"><DaysLeft date={nextEdition.date} /></p>
+      <a href="/tickets/" class="btn btn-black text-xl">{cta.label}</a>
     </div>
   </section>
 </PageLayout>
+
+<style>
+  .head {
+    padding-block: 2.5rem 1rem;
+  }
+  h1 {
+    font-size: clamp(4rem, 18vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+  .head p {
+    margin-top: 1rem;
+    max-width: 46ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .era {
+    padding-block: 2.5rem 3rem;
+  }
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 0.95;
+  }
+  .era-text {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1rem;
+    margin-top: 2rem;
+  }
+  a,
+  li > div {
+    display: block;
+  }
+  li :global(img),
+  .blank {
+    width: 100%;
+    aspect-ratio: 1280 / 1810;
+    object-fit: cover;
+    transition: transform 200ms var(--ease-out);
+  }
+  .blank {
+    display: grid;
+    place-items: center;
+    background: var(--color-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 9vw, 5rem);
+    color: var(--color-text-muted);
+  }
+  h3 {
+    margin-top: 0.875rem;
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+  li p {
+    margin-top: 0.25rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .bands {
+    color: var(--color-text-muted);
+  }
+  .cancelled {
+    color: var(--color-secondary);
+    font-weight: 700;
+  }
+
+  .wanted,
+  .next {
+    padding-block: 4rem;
+  }
+  .wanted {
+    background: var(--color-secondary);
+    color: var(--color-black);
+  }
+  .next {
+    background: var(--color-primary) url('/images/halftone.svg') no-repeat right top / 200px;
+  }
+  .wanted p,
+  .next p {
+    margin-top: 1rem;
+    max-width: 46ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+  }
+  .next .days {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .btn {
+    display: inline-flex;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .head {
+      padding-block: 5rem 2rem;
+    }
+    .era {
+      padding-block: 4rem;
+    }
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    h3 {
+      font-size: 1.75rem;
+    }
+    .wanted,
+    .next {
+      padding-block: 6rem;
+    }
+    .next {
+      background-size: 480px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover :global(img) {
+      transform: translateY(-6px);
+    }
+  }
+</style>

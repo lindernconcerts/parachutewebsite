@@ -190,3 +190,28 @@ test('Vorschaubild für geteilte Links: 1200 × 630, höchstens 300 KB', async (
     assert.ok(statSync(file).size <= 300 * 1024, url);
   }
 });
+
+test('Historie: je Jahrgang mit bekannten Bands eine Seite', () => {
+  const history = JSON.parse(readFileSync(join(root, 'src/data/historie.json'), 'utf8'));
+  const years = pages.map(p => p.path.match(/^\/historie\/(\d{4})\/$/)?.[1]).filter(Boolean).map(Number).sort();
+  assert.deepEqual(years, history.filter(e => !e.upcoming && e.bands.length > 0).map(e => e.year).sort());
+  // Stand 2026: diese 20. Kommt ein Jahr dazu, darf die Liste wachsen, aber nie schrumpfen
+  for (const year of [2002, 2003, 2004, 2007, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026]) {
+    assert.ok(years.includes(year), `/historie/${year}/ fehlt`);
+  }
+  const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+  const overview = page('/historie/');
+  const events = path => jsonLd(page(path)).filter(d => d['@type'] === 'MusicEvent');
+  for (const year of years) {
+    const entry = history.find(e => e.year === year);
+    const path = `/historie/${year}/`;
+    assert.ok(sitemap.includes(`https://parachutefestival.de${path}`), `Sitemap ohne ${path}`);
+    assert.ok(overview.includes(`href="${path}"`), `Übersicht ohne ${path}`);
+    assert.equal([...page(path).matchAll(/<h3\b/g)].length, entry.bands.length, `${path}: Bands`);
+    assert.equal(events(path).length, entry.date && !entry.cancelled ? 1 : 0, `${path}: Eventdaten`);
+  }
+  assert.ok(text(page('/historie/2020/')).includes('Abgesagt'));
+  assert.equal(events('/historie/2010/')[0].startDate, '2010-04-05');
+  assert.ok(text(overview).includes('Wer hat noch ein Plakat von damals?'));
+  assert.ok(text(overview).includes('Uns fehlen 2000, 2001, 2005, 2006, 2007, 2008 und 2009.') || years.length > 20);
+});

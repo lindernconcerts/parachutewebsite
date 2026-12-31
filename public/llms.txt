@@ -9,7 +9,7 @@
 
 ## Programm & Bands
 - [Band Library](https://parachutefestival.de/band-library/): Bands seit 2002 – durchsuchbar, nach Jahr filterbar, mit Biografie und Links.
-- [Festival Historie](https://parachutefestival.de/historie/): Alle Editionen von 2000 bis heute, inkl. Osterrock-Ära (2000–2018) und Parachute-Ära (2019–heute).
+- [Festival Historie](https://parachutefestival.de/historie/): Alle Editionen von 2000 bis heute, inkl. Osterrock-Ära (2000–2018) und Parachute-Ära (2019–heute). Je Jahrgang eine Seite mit Lineup und Plakat, zum Beispiel https://parachutefestival.de/historie/2026/
 - [Galerie](https://parachutefestival.de/galerie/): Fotogalerien 2023–2026 via Google Photos.
 
 ## Information

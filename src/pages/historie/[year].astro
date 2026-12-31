@@ -1,0 +1,262 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Picture from '@/components/ui/Picture.astro';
+import SocialLinks from '@/components/ui/SocialLinks.astro';
+import bandsData from '@/data/bands.json';
+import galleryData from '@/data/gallery.json';
+import { hasPage, isoDate, pastEditions } from '@/lib/history';
+import { resolveImage } from '@/lib/images';
+
+export function getStaticPaths() {
+  const editions = pastEditions.filter(hasPage);
+  return editions.map((edition, i) => ({
+    params: { year: String(edition.year) },
+    props: { edition, newer: editions[i - 1], older: editions[i + 1] },
+  }));
+}
+
+const { edition, newer, older } = Astro.props;
+const bandsById = new Map(bandsData.map(b => [b.id, b]));
+const known = edition.bands.map(id => bandsById.get(id)).filter(b => b !== undefined);
+// Bands mit Foto zuerst, sonst entstehen Lücken in der Bildspalte
+const bands = [...known.filter(b => resolveImage(b.image)), ...known.filter(b => !resolveImage(b.image))];
+const gallery = galleryData.find(g => g.year === edition.year);
+const anyPhoto = bands[0] ? resolveImage(bands[0].image) !== null : false;
+const hasPoster = resolveImage(edition.poster) !== null;
+
+const contents = gallery ? 'Lineup, Plakat und Fotos' : hasPoster ? 'Lineup und Plakat' : 'Lineup';
+const names = new Intl.ListFormat('de').format(bands.map(b => b.name));
+const when = edition.date ? ` am ${edition.date}` : '';
+const where = edition.location ? ` (${edition.location.replace(/ \(Oldenburg\)/, '')})` : '';
+const description = edition.cancelled
+  ? `${edition.name}: wegen der Pandemie abgesagt. Geplant waren ${names}.`
+  : `${edition.name}${when}${where} mit ${names}.`;
+
+const startDate = isoDate(edition.date);
+const jsonLd = !edition.cancelled && startDate ? {
+  '@context': 'https://schema.org',
+  '@type': 'MusicEvent',
+  name: edition.name,
+  startDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: edition.location.split(',')[0],
+    address: { '@type': 'PostalAddress', addressLocality: 'Lindern', postalCode: '49699', addressCountry: 'DE' },
+  },
+  performer: bands.map(b => ({ '@type': 'MusicGroup', name: b.name })),
+} : undefined;
+---
+
+<PageLayout title={`${edition.name}: ${contents}`} description={description} jsonLd={jsonLd}>
+  <article class="container">
+    <header class:list={['top', { 'top-poster': hasPoster }]}>
+      <div class="intro">
+        <a href="/historie/" class="text-link">Alle Jahrgänge</a>
+        <h1>{edition.name}</h1>
+        {edition.cancelled && <p class="cancelled">Abgesagt</p>}
+        {edition.date && <p class="when">{edition.date}</p>}
+        {edition.location && <p class="where">{edition.location}</p>}
+        {edition.description && <p class="story">{edition.description}</p>}
+        {gallery && (
+          <a href={gallery.googlePhotosUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">Alle Fotos von {edition.year}</a>
+        )}
+      </div>
+      {hasPoster && (
+        <div class="poster">
+          <Picture src={edition.poster} alt={`Plakat ${edition.name}`} widths={[480, 900]} sizes="(min-width: 1024px) 480px, 90vw" quality={75} priority />
+        </div>
+      )}
+    </header>
+
+    <section class="bands">
+      <h2>{edition.cancelled ? 'Geplantes Lineup' : 'Lineup'}</h2>
+      <ul class:list={{ 'with-photos': anyPhoto }}>
+        {bands.map(band => (
+          <li>
+            <Picture src={band.image} alt={band.name} widths={[320, 640]} sizes="(min-width: 768px) 280px, 100vw" quality={70} />
+            <div>
+              <h3>{band.name}</h3>
+              <p class="genre">{band.genre.join(', ')}</p>
+              {band.bio && <p class="bio">{band.bio}</p>}
+              <SocialLinks links={band.links} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {gallery && (
+      <section class="photos">
+        <h2>Fotos</h2>
+        <div>
+          {gallery.previews.map((src, i) => (
+            <Picture src={src} alt={`Foto ${i + 1} vom ${edition.name}`} widths={[640, 1200]} sizes="(min-width: 768px) 600px, 100vw" quality={70} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav aria-label="Weitere Jahrgänge">
+      {older && <a href={`/historie/${older.year}/`} rel="prev"><span>Davor</span>{older.name}</a>}
+      {newer && <a href={`/historie/${newer.year}/`} rel="next" class="next"><span>Danach</span>{newer.name}</a>}
+    </nav>
+  </article>
+</PageLayout>
+
+<style>
+  .top {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 2rem 4rem;
+  }
+  h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(3.25rem, 14vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: 0;
+  }
+  .cancelled {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--color-secondary);
+    color: var(--color-black);
+    font-weight: 700;
+  }
+  .when {
+    margin-top: 1rem;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--color-secondary);
+  }
+  .where {
+    margin-top: 0.25rem;
+    font-size: 1.125rem;
+  }
+  .story {
+    margin-top: 1.5rem;
+    max-width: 52ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    margin-top: 1.75rem;
+  }
+  .poster :global(img) {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+  }
+
+  h2 {
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 0.95;
+  }
+  .bands ul {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+  .bands li {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .bands li > :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  h3 {
+    font-size: 2.25rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  .genre {
+    margin-top: 0.25rem;
+    color: var(--color-secondary);
+  }
+  .bio {
+    margin: 0.75rem 0 0.5rem;
+    max-width: 62ch;
+    line-height: 1.6;
+  }
+
+  .photos {
+    padding-top: 4.5rem;
+  }
+  .photos div {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .photos :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-block: 4.5rem;
+  }
+  nav a {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.05;
+  }
+  nav span {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    nav a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .bands ul:not(.with-photos) {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 2rem;
+    }
+    .with-photos li {
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+    /* Bands ohne Foto stehen in derselben Spalte wie die anderen */
+    .with-photos li > div {
+      grid-column: 2;
+    }
+    .photos div {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1024px) {
+    .top {
+      padding-block: 4rem 6rem;
+    }
+    .top-poster {
+      grid-template-columns: 1fr 480px;
+      align-items: center;
+      gap: 4rem;
+    }
+    h1 {
+      font-size: clamp(5rem, 7vw, 6.25rem);
+    }
+  }
+</style>
